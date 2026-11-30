@@ -476,7 +476,11 @@ export function HomePage({
                 <br />
                 <em className="font-normal text-gold">{t('home.ctaTitleLine2')}</em>
               </h2>
-              <ButtonLink href="/request" variant="dark" className="shrink-0 bg-ink">
+              <ButtonLink
+                href="/request"
+                variant="dark"
+                className="shrink-0 bg-white text-black hover:bg-white/90"
+              >
                 {t('nav.startConversation')} <ArrowUpRight className="h-4 w-4" />
               </ButtonLink>
             </div>
