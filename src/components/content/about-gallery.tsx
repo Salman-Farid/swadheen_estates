@@ -70,7 +70,7 @@ const TILES: Tile[] = PROJECTS.map((project, index) => ({
   text: SPANS[index % SPANS.length]!.text,
 }))
 
-export function AboutGallery({ caption, imageAlt }: { caption: string; imageAlt: string }) {
+export function AboutGallery({ imageAlt }: { caption?: string; imageAlt: string }) {
   const { locale } = useLocale()
   const { reducedMotion } = useMotionPreferences()
   const [flipped, setFlipped] = useState<number | null>(null)
@@ -129,7 +129,6 @@ export function AboutGallery({ caption, imageAlt }: { caption: string; imageAlt:
           </motion.div>
         ))}
       </div>
-      <p className="mt-8 font-display text-2xl leading-tight text-ink sm:text-3xl">{caption}</p>
     </div>
   )
 }
