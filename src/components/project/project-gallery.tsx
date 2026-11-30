@@ -28,8 +28,11 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
         <motion.div
           key={`${src}-${index}`}
           initial={false}
-          animate={{ opacity: index === active ? 1 : 0 }}
-          transition={{ duration: 0.15, ease: 'easeOut' }}
+          animate={{
+            opacity: index === active ? 1 : 0,
+            scale: index === active ? 1 : 1.02,
+          }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
           style={{ pointerEvents: index === active ? 'auto' : 'none' }}
           aria-hidden={index !== active}
