@@ -260,6 +260,308 @@ export const articles: Article[] = [
       },
     },
   },
+  {
+    slug: 'japandi-nordic-small-spaces',
+    titleKey: 'journal.titleJapandi',
+    categoryKey: 'journal.categoryInterior',
+    readKey: 'journal.readMinutes06',
+    heroImage: img('photo-1586023492125-27b2c045efd7'),
+    bodyImage: img('photo-1616594039964-ae9021a400a0'),
+    content: {
+      bn: {
+        excerpt:
+          'প্রাকৃতিক কাঠ, সূক্ষ্ম আলোছায়া এবং অপ্রয়োজনীয় বাহুল্য বর্জন করে কিভাবে ছোট অ্যাপার্টমেন্টকেও প্রশস্ত ও প্রশান্তিময় করে তোলা যায়।',
+        sections: [
+          {
+            heading: 'দুই সংস্কৃতি, একই দর্শন',
+            paragraphs: [
+              'জাপানি ওয়াবি-সাবি আর স্ক্যান্ডিনেভিয়ার হ্যুগে, দুই ধারার মূল কথাই এক: যা দরকার নেই, তা রাখো না। প্রাকৃতিক কাঠ, লিনেন আর মাটির রঙের এই নকশায় প্রতিটি জিনিসের একটা কাজ থাকে, আর খালি জায়গাটুকুও নকশার অংশ। ছোট ঘরে এই শৃঙ্খলাই সবচেয়ে বড় বিলাসিতা।',
+            ],
+          },
+          {
+            heading: 'আলোই সবচেয়ে বড় আসবাব',
+            paragraphs: [
+              'ভারী পর্দার বদলে হালকা লিনেন, গাঢ় রঙের বদলে উষ্ণ সাদা দেয়াল, আলো ঘরে ঢুকলেই পরিসর বড় দেখায়। আয়না বা কাচের ব্যবহারে আলো ছড়িয়ে দিলে ছোট ঘরও গভীর মনে হয়। সন্ধ্যার জন্য স্তরভিত্তিক হালকা আলো রাখুন, একটা বড় ঝাড়বাতির বদলে কয়েকটা নরম আলোর উৎস।',
+            ],
+          },
+          {
+            heading: 'ঢাকার ছোট ফ্ল্যাটে প্রয়োগ',
+            paragraphs: [
+              'বহুমুখী আসবাব বেছে নিন: ভাঁজ করা যায় এমন টেবিল, স্টোরেজসহ বসার জায়গা, দেয়ালজুড়ে তাক। কম উচ্চতার আসবাবে ছাদ উঁচু দেখায়, আর মেঝের যতটা অংশ চোখে পড়ে, ঘর তত বড় লাগে। রঙ রাখুন দুই-তিনটির মধ্যে, বাকি বৈচিত্র্য আসুক কাঠ ও কাপড়ের টেক্সচারে।',
+            ],
+          },
+        ],
+      },
+      en: {
+        excerpt:
+          'How natural wood, soft light and shade, and the removal of everything unnecessary can make even a small apartment feel spacious and calm.',
+        sections: [
+          {
+            heading: 'Two cultures, one philosophy',
+            paragraphs: [
+              'Japanese wabi-sabi and Scandinavian hygge share one principle: keep only what you need. In this style of natural wood, linen and earthy tones, everything has a purpose, and the empty space is part of the design. In a small home, that discipline is the greatest luxury.',
+            ],
+          },
+          {
+            heading: 'Light is the biggest piece of furniture',
+            paragraphs: [
+              'Sheer linen instead of heavy curtains, warm white walls instead of dark colours: once light enters, a room looks larger. Mirrors and glass spread the light further. For the evening, use layered soft lighting rather than one large fixture.',
+            ],
+          },
+          {
+            heading: 'Applying it in a small Dhaka flat',
+            paragraphs: [
+              'Choose multi-purpose furniture: foldable tables, storage seating, wall-length shelving. Low furniture makes ceilings feel higher, and the more floor you can see, the bigger the room feels. Keep colours to two or three, and let wood and fabric textures provide the variety.',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'nature-meets-concrete',
+    titleKey: 'journal.titleNatureConcrete',
+    categoryKey: 'journal.categoryArchitectTalks',
+    readKey: 'journal.readMinutes12',
+    heroImage: img('photo-1449157291145-7efd050a4d0e'),
+    bodyImage: img('photo-1511818966892-d7d671e672a2'),
+    content: {
+      bn: {
+        excerpt:
+          'কীভাবে শহরের ইট-কাঠের ভিড়েও তৈরি করা যায় সবুজ ও আলোর উন্মুক্ত সমাহার? প্রখ্যাত স্থপতিদের সাথে দীর্ঘ আলাপচারিতা।',
+        sections: [
+          {
+            heading: 'শহরটা বদলাচ্ছে',
+            paragraphs: [
+              'ঢাকার নতুন প্রজন্মের স্থপতিরা আর শুধু কংক্রিটের বাক্স বানাতে চান না। তাঁদের নকশায় ফিরে আসছে উঠান, ছাদবাগান আর ভবনের ভেতর দিয়ে বয়ে যাওয়া সবুজ। কথা বলতে গিয়ে একজন স্থপতি বলছিলেন, আগে ক্লায়েন্ট চাইতেন বেশি ঘর, এখন চান বেশি আলো।',
+            ],
+          },
+          {
+            heading: 'উঠান ফিরে আসছে',
+            paragraphs: [
+              'পুরনো ঢাকার বাড়ির উঠান ছিল পরিবারের প্রাণকেন্দ্র। আধুনিক বহুতল ভবনে সেই উঠান ফিরছে আকাশ-খোলা আঙিনা, ডাবল-হাইট লবি আর তলা ভেদ করা আলোর কূপ হয়ে। এতে শুধু সৌন্দর্য নয়, বাতাস চলাচলের পথও তৈরি হয়, কমে যায় কৃত্রিম আলো ও শীতাতপের ওপর নির্ভরতা।',
+            ],
+          },
+          {
+            heading: 'গাছ শুধু সাজসজ্জা নয়',
+            paragraphs: [
+              'একটা পরিণত গাছ ছায়া দেয়, তাপমাত্রা কমায়, ধুলো আটকায়। স্থপতিদের হিসাব বলছে, সঠিক দিকে গাছ থাকলে পশ্চিমের দেয়ালের তাপ অনেকটাই কমে। তবে তাঁরা সতর্কও করেন: গাছ মানে রক্ষণাবেক্ষণের দায়িত্ব, পরিকল্পনা ছাড়া লাগানো গাছ ভবনের জন্যই ক্ষতিকর হতে পারে।',
+            ],
+          },
+          {
+            heading: 'ক্রেতার চোখেও বদল',
+            paragraphs: [
+              'বাজারের ভাষাও বদলাচ্ছে। জানালা দিয়ে সবুজ দেখা যায়, এমন ফ্ল্যাটের খোঁজ এখন আগের চেয়ে বেশি। স্থপতিদের বিশ্বাস, আগামী দশকে ঢাকার ভালো ভবন চেনা যাবে তার কংক্রিট দিয়ে নয়, কংক্রিটের ফাঁকে বেঁচে থাকা প্রকৃতি দিয়ে।',
+            ],
+          },
+        ],
+      },
+      en: {
+        excerpt:
+          'How can pockets of green and open light be created even amid the city’s brick and concrete? A long conversation with leading architects.',
+        sections: [
+          {
+            heading: 'The city is changing',
+            paragraphs: [
+              'Dhaka’s new generation of architects no longer wants to build plain concrete boxes. Courtyards, roof gardens and greenery running through buildings are returning to their designs. As one architect put it, clients used to ask for more rooms; now they ask for more light.',
+            ],
+          },
+          {
+            heading: 'The courtyard returns',
+            paragraphs: [
+              'The courtyard was the heart of the old Dhaka home. In modern towers it returns as open-to-sky courts, double-height lobbies and light wells cut through floors. Beyond beauty, these create paths for air to move, reducing dependence on artificial light and cooling.',
+            ],
+          },
+          {
+            heading: 'Trees are not decoration',
+            paragraphs: [
+              'A mature tree gives shade, lowers temperature and traps dust. Architects calculate that well-placed trees can significantly cut the heat on a western wall. But they also warn: trees mean maintenance, and planting without a plan can harm the building itself.',
+            ],
+          },
+          {
+            heading: 'Buyers see it too',
+            paragraphs: [
+              'The market’s language is changing as well. Flats with green views are sought after more than before. The architects believe that in the next decade, Dhaka’s best buildings will be recognised not by their concrete, but by the nature alive between it.',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'terrace-apartments-gulshan-banani',
+    titleKey: 'journal.titleTerrace',
+    categoryKey: 'journal.categoryUrbanDesign',
+    readKey: 'journal.readMinutes06',
+    heroImage: img('photo-1600607687644-c7171b42498f'),
+    bodyImage: img('photo-1600210491892-03d54c0aaf87'),
+    content: {
+      bn: {
+        excerpt:
+          'সবুজ বাগান ও দিগন্ত ছোঁয়া খোলা আকাশের ছোঁয়ায় বদলে যাওয়া আধুনিক নাগরিক জীবনের গল্প।',
+        sections: [
+          {
+            heading: 'ছাদে নিজের আকাশ',
+            paragraphs: [
+              'টেরেস মানে শুধু বড় একটা বারান্দা নয়, এটি ঘরের বাইরে আরেকটা ঘর। সকালের চা, সন্ধ্যার আড্ডা, ছোট্ট বাগান, সবকিছুর জায়গা হয় সেখানে। মহামারীর পর থেকে খোলা জায়গার এই চাহিদা ঢাকার অভিজাত এলাকায় চোখে পড়ার মতো বেড়েছে।',
+            ],
+          },
+          {
+            heading: 'গুলশান-বনানীর হিসাব',
+            paragraphs: [
+              'এই এলাকাগুলোতে প্রতি বর্গফুটের দাম আকাশছোঁয়া, তবু টেরেসসহ ফ্ল্যাট বিক্রি হচ্ছে দ্রুত। কারণটা সহজ: জমি কেনা যায়, কিন্তু আকাশ কেনা যায় না। ডেভেলপাররাও এখন ছাদের নকশায় আগের চেয়ে বেশি মনোযোগ দিচ্ছেন, কোথাও কোথাও ব্যক্তিগত ছাদবাগানসহ পেন্টহাউসই প্রকল্পের মূল আকর্ষণ।',
+            ],
+          },
+          {
+            heading: 'কেনার আগে যা দেখবেন',
+            paragraphs: [
+              'টেরেসের পানিনিষ্কাশন ঠিক আছে কিনা, রোদ কোন দিক থেকে কতক্ষণ পড়ে, বৃষ্টির পানি জমে কিনা, এসব যাচাই করুন। সোসাইটির নিয়মে টেরেসে স্থায়ী কাঠামো বা গাছ লাগানোর অনুমতি আছে কিনা, রক্ষণাবেক্ষণের খরচ কত, এসবও চুক্তির আগে পরিষ্কার করে নেওয়া ভালো।',
+            ],
+          },
+        ],
+      },
+      en: {
+        excerpt:
+          'A story of modern city life being reshaped by green gardens and open sky that touches the horizon.',
+        sections: [
+          {
+            heading: 'Your own sky on the roof',
+            paragraphs: [
+              'A terrace is not just a bigger balcony; it is another room outside the home. Morning tea, evening conversations, a small garden — everything finds a place there. Since the pandemic, demand for such open space has visibly grown in Dhaka’s prime neighbourhoods.',
+            ],
+          },
+          {
+            heading: 'The Gulshan–Banani equation',
+            paragraphs: [
+              'Prices per square foot in these areas are sky-high, yet flats with terraces sell fast. The reason is simple: land can be bought, the sky cannot. Developers now pay far more attention to terrace design, and in some projects the penthouse with a private roof garden is the main attraction.',
+            ],
+          },
+          {
+            heading: 'What to check before buying',
+            paragraphs: [
+              'Check the terrace drainage, which direction the sun falls and for how long, and whether rainwater pools anywhere. Clarify before signing whether society rules allow permanent structures or planting on the terrace, and what the maintenance cost will be.',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'terracotta-brick-louvres',
+    titleKey: 'journal.titleTerracottaBrick',
+    categoryKey: 'journal.categorySustainable',
+    readKey: 'journal.readMinutes04',
+    heroImage: img('photo-1524230572899-a752b3835840'),
+    bodyImage: img('photo-1448630360428-65456885c650'),
+    content: {
+      bn: {
+        excerpt:
+          'পোড়ামাটির ইট আর লাউভারের ছায়া কীভাবে ঘরের তাপমাত্রা কমিয়ে আনে, তার সহজ বিজ্ঞান ও প্রয়োগ নিয়ে এই লেখা।',
+        sections: [
+          {
+            heading: 'পোড়ামাটির বিজ্ঞান',
+            paragraphs: [
+              'পোড়ামাটির ইট দিনের তাপ ধীরে ধীরে শোষণ করে, আবার রাতে ধীরে ছেড়ে দেয়। এই ধর্মের কারণে ইটের দেয়ালের ভেতরের তাপমাত্রা কংক্রিটের তুলনায় স্থির থাকে। আমাদের জলবায়ুতে শত শত বছর ধরে ইট টিকে থাকার এটাই আসল কারণ।',
+            ],
+          },
+          {
+            heading: 'লাউভার: ছায়া ও বাতাস একসাথে',
+            paragraphs: [
+              'লাউভার হলো কোণাকুণি ফলকের পর্দা, যা সরাসরি রোদ আটকায় কিন্তু বাতাস ও আভা আলো ঢুকতে দেয়। পশ্চিমমুখী দেয়াল বা জানালায় লাউভার দিলে বিকেলের তাপ অনেকটাই কমে, অথচ ঘর অন্ধকার হয় না। কাঠ, অ্যালুমিনিয়াম কিংবা ইট, তিন মাধ্যমেই লাউভার করা যায়।',
+            ],
+          },
+          {
+            heading: 'খরচ ও যত্ন',
+            paragraphs: [
+              'স্থানীয় উপকরণ বলে খরচ আমদানি করা ফ্যাসাদ উপকরণের চেয়ে কম, কারিগরও সহজলভ্য। পোড়ামাটির রঙ সময়ের সাথে ফিকে হয় না, লাউভারের রক্ষণাবেক্ষণ বলতে মাঝে মাঝে ধুলো পরিষ্কারই যথেষ্ট। টেকসই নির্মাণ মানেই যে ব্যয়বহুল প্রযুক্তি, এই উদাহরণ তার বিপরীত প্রমাণ।',
+            ],
+          },
+        ],
+      },
+      en: {
+        excerpt:
+          'The simple science of how terracotta brick and louvre shade bring down indoor temperatures, and how to apply it.',
+        sections: [
+          {
+            heading: 'The science of terracotta',
+            paragraphs: [
+              'Terracotta brick absorbs the day’s heat slowly and releases it slowly at night. Because of this, temperatures inside brick walls stay steadier than with concrete. It is the real reason brick has endured in our climate for centuries.',
+            ],
+          },
+          {
+            heading: 'Louvres: shade and air together',
+            paragraphs: [
+              'A louvre is a screen of angled slats that blocks direct sun while letting in air and diffused light. On a western wall or window, louvres cut the afternoon heat considerably without darkening the room. They can be made in wood, aluminium or brick.',
+            ],
+          },
+          {
+            heading: 'Cost and care',
+            paragraphs: [
+              'Being local materials, they cost less than imported facade systems, and craftsmen are easy to find. Terracotta’s colour does not fade with time, and louvres need little more than occasional dusting. Sustainable building does not have to mean expensive technology.',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'rajuk-deed-verification-mistakes',
+    titleKey: 'journal.titleRajukDeed',
+    categoryKey: 'journal.categoryLegal',
+    readKey: 'journal.readMinutes08',
+    heroImage: img('photo-1450101499163-c8848c66ca85'),
+    bodyImage: img('photo-1507925921958-8a62f3d1a50d'),
+    content: {
+      bn: {
+        excerpt:
+          'জমি বা ফ্ল্যাট কেনার আগে দলিল ও নকশা যাচাইয়ে সবচেয়ে বেশি যে ভুলগুলো হয়, আর সেগুলো এড়ানোর উপায়।',
+        sections: [
+          {
+            heading: 'ভুল ১ ও ২: ধারাবাহিকতা আর খতিয়ান না মেলানো',
+            paragraphs: [
+              'দলিলের ধারাবাহিকতা মানে মূল মালিক থেকে বর্তমান বিক্রেতা পর্যন্ত প্রতিটি হস্তান্তরের কাগজ ঠিক আছে কিনা। এর একটা ধাপ ভাঙলেই মালিকানা প্রশ্নের মুখে পড়ে। পাশাপাশি সিএস, আরএস ও সর্বশেষ জরিপের খতিয়ানে নাম, দাগ নম্বর আর জমির পরিমাণ মিলিয়ে দেখা জরুরি, শুধু বিক্রেতার দেওয়া কপি দেখে সন্তুষ্ট হবেন না।',
+            ],
+          },
+          {
+            heading: 'ভুল ৩ ও ৪: অনুমোদন আর দখল যাচাই না করা',
+            paragraphs: [
+              'রাজউক বা সংশ্লিষ্ট কর্তৃপক্ষের অনুমোদিত নকশার সাথে বাস্তব নির্মাণ মিলিয়ে দেখুন: তলা সংখ্যা, সেটব্যাক, ফ্ল্যাটের আকারে গরমিল থাকলে পরে বিপদ। আর জমির ক্ষেত্রে দখল কার, সীমানা ঠিক আছে কিনা, পাশের জমির মালিকদের সাথে কথা বলে যাচাই করুন। কাগজে ঠিক থাকলেও দখল নিয়ে বিরোধ থাকতে পারে।',
+            ],
+          },
+          {
+            heading: 'ভুল ৫: খাজনা ও নামজারি এড়িয়ে যাওয়া',
+            paragraphs: [
+              'হালনাগাদ ভূমি উন্নয়ন করের রসিদ আর নামজারির কাগজ দেখা অনেকেই এড়িয়ে যান। অথচ নামজারি না থাকলে রেজিস্ট্রির পরেও জমি নিজের নামে রেকর্ড করা ঝামেলার। শেষ পরামর্শ: পুরো যাচাইটা নিজে না করে অভিজ্ঞ আইনজীবী বা নির্ভরযোগ্য প্রতিষ্ঠান দিয়ে করান, এই খরচটাই সবচেয়ে সস্তা সুরক্ষা।',
+            ],
+          },
+        ],
+      },
+      en: {
+        excerpt:
+          'The mistakes people make most often when verifying deeds and approved plans before buying land or a flat, and how to avoid them.',
+        sections: [
+          {
+            heading: 'Mistakes 1 and 2: not checking the chain and the records',
+            paragraphs: [
+              'The chain of title means every transfer from the original owner to the current seller is documented. If one link is broken, ownership itself comes into question. Alongside this, match the name, plot number and land quantity across the CS, RS and latest survey records, and do not rely only on copies the seller provides.',
+            ],
+          },
+          {
+            heading: 'Mistakes 3 and 4: skipping approval and possession checks',
+            paragraphs: [
+              'Compare the built structure with the plan approved by RAJUK or the relevant authority: discrepancies in floors, setbacks or flat sizes cause trouble later. For land, verify who actually possesses it and whether the boundaries are settled, by speaking with neighbouring owners. Papers can be in order while possession is disputed.',
+            ],
+          },
+          {
+            heading: 'Mistake 5: ignoring tax receipts and mutation',
+            paragraphs: [
+              'Many buyers skip the up-to-date land development tax receipts and the mutation papers. Yet without mutation, recording the land in your own name after registration becomes difficult. Final advice: have the whole verification done by an experienced lawyer or a trusted firm. It is the cheapest protection you can buy.',
+            ],
+          },
+        ],
+      },
+    },
+  },
 ]
 
 export function getArticle(slug: string): Article | undefined {

@@ -17,6 +17,7 @@ import { articles, getArticle } from '@/data/articles'
 import { ProjectGallery } from '@/components/project/project-gallery'
 import { AboutGallery } from '@/components/content/about-gallery'
 import { AboutCraft } from '@/components/content/about-craft'
+import { JournalScreen } from '@/components/content/journal-page'
 import type { Property } from '@/types/property'
 import type { Project } from '@/types/project'
 
@@ -241,52 +242,12 @@ export function ContactPage() {
 }
 
 export function JournalPage() {
-  const { t, locale } = useLocale()
-  // Cards come from the real article catalogue (src/data/articles) — each
-  // card links to its full article page with body text and images.
+  // The listing screen lives in journal-page.tsx (owner's editorial design,
+  // 2026-11-30); the site header and footer stay exactly as they are.
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="container-shell section-space">
-        <p className="eyebrow">{t('journal.eyebrow')}</p>
-        <h1 className="display-type mt-4">
-          {t('journal.title1')}
-          <br />
-          <em className="font-normal text-terracotta">{t('journal.title2')}</em>
-        </h1>
-        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article, index) => (
-            <Reveal key={article.slug} delay={index * 0.04}>
-              <Link href={`/journal/${article.slug}`} className="group block">
-                <article>
-                  <div className="image-frame aspect-[4/3] rounded-panel">
-                    <Image
-                      src={article.heroImage}
-                      alt={t(article.titleKey)}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="mt-5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
-                    <span>{t(article.categoryKey)}</span>
-                    <span className="text-ink/40">{t(article.readKey)}</span>
-                  </div>
-                  <h2 className="display-type mt-3 transition group-hover:text-terracotta">
-                    {t(article.titleKey)}
-                  </h2>
-                  <p className="mt-3 text-sm leading-7 text-ink/60">
-                    {article.content[locale].excerpt}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold">
-                    {t('journal.readFull')} <ArrowUpRight className="h-3.5 w-3.5 text-terracotta" />
-                  </span>
-                </article>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </main>
+      <JournalScreen />
       <Footer />
     </div>
   )
