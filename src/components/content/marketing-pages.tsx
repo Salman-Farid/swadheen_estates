@@ -16,6 +16,7 @@ import { properties } from '@/data/properties'
 import { articles, getArticle } from '@/data/articles'
 import { ProjectGallery } from '@/components/project/project-gallery'
 import { AboutGallery } from '@/components/content/about-gallery'
+import { AboutCraft } from '@/components/content/about-craft'
 import type { Property } from '@/types/property'
 import type { Project } from '@/types/project'
 
@@ -135,6 +136,7 @@ export function AboutPage() {
             </div>
           </div>
         </section>
+        <AboutCraft />
         <section className="container-shell section-space">
           <SectionHeading
             eyebrow={t('about.teamEyebrow')}
