@@ -11,6 +11,7 @@ import {
   Heart,
   MapPin,
   Ruler,
+  Share2,
   ShowerHead,
   Star,
   Tag,
@@ -33,6 +34,7 @@ import { useLocale } from '@/i18n/locale-provider'
 import { localizedText } from '@/i18n/localize'
 import { cn } from '@/lib/utils'
 import { useWishlist } from '@/features/wishlist/wishlist-provider'
+import { useState } from 'react'
 
 function Spec({ icon: Icon, label, value }: { icon: typeof BedDouble; label: string; value: string }) {
   return (
@@ -59,6 +61,26 @@ export function PropertyDetailPage({
   const { isSaved, toggleSaved } = useWishlist()
   const saved = isSaved(property.slug)
   const title = localizedText(property.title, property.titleBn, locale)
+  const [copied, setCopied] = useState(false)
+
+  async function handleShare() {
+    const url = window.location.href
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text: title, url })
+      } catch {
+        // The visitor closed the share sheet — nothing to do.
+      }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard unavailable (permissions) — leave the button as is.
+    }
+  }
   const typeValue = t(`type.${property.type.toLowerCase()}` as 'type.land' | 'type.house' | 'type.flat')
   // `related` comes from the server (live catalogue); the static catalogue is
   // the no-database fallback. Matched by slug — DB ids differ from static ids.
@@ -130,9 +152,23 @@ export function PropertyDetailPage({
               </button>
               <button
                 type="button"
-                className="flex h-11 items-center gap-2 rounded-full border border-line px-4 text-xs font-bold transition hover:border-terracotta hover:text-terracotta"
+                onClick={handleShare}
+                className={cn(
+                  'flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-bold transition',
+                  copied
+                    ? 'border-terracotta text-terracotta'
+                    : 'border-line hover:border-terracotta hover:text-terracotta',
+                )}
               >
-                {t('detail.share')} <ArrowUpRight className="h-4 w-4" />
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4" /> {t('detail.linkCopied')}
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-4 w-4" /> {t('detail.share')}
+                  </>
+                )}
               </button>
             </div>
           </div>

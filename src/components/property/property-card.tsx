@@ -226,13 +226,32 @@ export function PropertyCard({
   const title = localizedText(property.title, property.titleBn, locale)
   const typeLabel = t(`type.${property.type.toLowerCase()}` as 'type.land' | 'type.house' | 'type.flat')
 
-  const cardMeta = [
-    property.beds ? `${property.beds} ${t('meta.beds')}` : null,
-    property.baths ? `${property.baths} ${t('meta.baths')}` : null,
-    `${property.area.toLocaleString()} ${property.areaUnit}`,
+  // Each fact gets its own box (Salman's card design, 2026-11-30): area,
+  // bedrooms, bathrooms — and the floor for houses — in a neat grid row.
+  const infoBoxes = [
+    {
+      icon: Ruler,
+      value: `${property.area.toLocaleString()} ${property.areaUnit}`,
+      label: t('spec.area'),
+    },
+    ...(property.beds
+      ? [{ icon: BedDouble, value: String(property.beds), label: t('spec.bedrooms') }]
+      : []),
+    ...(property.baths
+      ? [{ icon: ShowerHead, value: String(property.baths), label: t('spec.bathrooms') }]
+      : []),
+    ...(property.type === 'House' && property.floor
+      ? [{ icon: Sofa, value: property.floor, label: t('spec.floor') }]
+      : []),
   ]
-    .filter(Boolean)
-    .join(' · ')
+  const infoGridClass =
+    infoBoxes.length >= 4
+      ? 'grid-cols-2'
+      : infoBoxes.length === 3
+        ? 'grid-cols-3'
+        : infoBoxes.length === 2
+          ? 'grid-cols-2'
+          : 'grid-cols-1'
 
   if (variant === 'compact')
     return (
@@ -314,16 +333,28 @@ export function PropertyCard({
           <p className="mt-5 max-w-xl text-sm leading-6 text-ink/60">
             {localizedText(property.summary, property.summaryBn, locale)}
           </p>
-          <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[.13em] text-ink/40">
-                {t('guidePrice')}
-              </p>
-              <p className="numeric mt-1 text-xl font-extrabold">{formatPrice(property.price)}</p>
-            </div>
-            <div className="flex items-center gap-3 text-xs text-ink/55">
-              <span>{cardMeta}</span>
+          <div className="mt-auto pt-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.13em] text-ink/40">
+                  {t('guidePrice')}
+                </p>
+                <p className="numeric mt-1 text-xl font-extrabold">{formatPrice(property.price)}</p>
+              </div>
               <ArrowUpRight className="h-4 w-4 text-terracotta" />
+            </div>
+            <div className={cn('mt-4 grid gap-2', infoGridClass)}>
+              {infoBoxes.map((box) => (
+                <div key={box.label} className="rounded-xl bg-stone px-3 py-2.5">
+                  <p className="flex items-center gap-1.5 text-[13px] font-extrabold">
+                    <box.icon className="h-4 w-4 shrink-0 text-terracotta" />
+                    <span className="truncate">{box.value}</span>
+                  </p>
+                  <p className="mt-1 text-[9px] font-bold uppercase tracking-[.13em] text-ink/45">
+                    {box.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -333,11 +364,11 @@ export function PropertyCard({
   return (
     <article
       className={cn(
-        'group relative',
-        variant === 'map' && 'w-72 rounded-panel border border-line bg-paper p-2 shadow-float',
+        'group relative flex h-full flex-col rounded-panel border border-line bg-paper p-3 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-float',
+        variant === 'map' && 'w-72 shadow-float',
       )}
     >
-      <div className="image-frame aspect-[4/3] rounded-panel">
+      <div className="image-frame aspect-[4/3] rounded-[1.1rem]">
         <PropertyCardCarousel
           property={property}
           sizes={variant === 'map' ? '288px' : '(max-width: 768px) 100vw, 33vw'}
@@ -397,54 +428,39 @@ export function PropertyCard({
         </div>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-ink/10 opacity-75" />
       </div>
-      <div className="px-1 pt-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-terracotta">
-              <TypeMark type={property.type} />
-              {localizedText(property.location, property.locationBn, locale).split(',')[0]}
-            </p>
-            <Link
-              href={`/properties/${property.slug}`}
-              className="display-type mt-2 block truncate text-2xl leading-tight transition group-hover:text-terracotta"
-            >
-              {title}
-            </Link>
-            <p className="mt-2 flex items-center gap-1.5 truncate text-xs text-ink/55">
-              <MapPin className="h-3.5 w-3.5 shrink-0" />
-              {localizedText(property.location, property.locationBn, locale)}
-            </p>
-          </div>
-        </div>
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-line pt-3">
-          <p className="numeric text-lg font-extrabold">{formatPrice(property.price)}</p>
-          <p className="flex items-center gap-1 text-[11px] text-ink/50">
-            <Ruler className="h-3 w-3" />
-            {property.area.toLocaleString()} {property.areaUnit}
-          </p>
-        </div>
-        <div className="mt-3 flex items-center gap-3 text-[11px] font-medium text-ink/55">
-          {property.beds ? (
-            <span className="flex items-center gap-1">
-              <BedDouble className="h-3.5 w-3.5" />
-              {property.beds}
-            </span>
-          ) : null}
-          {property.baths ? (
-            <span className="flex items-center gap-1">
-              <ShowerHead className="h-3.5 w-3.5" />
-              {property.baths}
-            </span>
-          ) : null}
-          {property.type === 'House' && (
-            <span className="flex items-center gap-1">
-              <Sofa className="h-3.5 w-3.5" />
-              {property.floor}
-            </span>
-          )}
-          <span className="ml-auto flex items-center gap-1 text-terracotta">
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+        <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-terracotta">
+          <TypeMark type={property.type} />
+          {localizedText(property.location, property.locationBn, locale).split(',')[0]}
+        </p>
+        <Link
+          href={`/properties/${property.slug}`}
+          className="display-type mt-2 block truncate text-2xl leading-tight transition group-hover:text-terracotta"
+        >
+          {title}
+        </Link>
+        <p className="mt-2 flex items-center gap-1.5 truncate text-xs text-ink/55">
+          <MapPin className="h-3.5 w-3.5 shrink-0" />
+          {localizedText(property.location, property.locationBn, locale)}
+        </p>
+        <div className="mt-4 flex items-end justify-between gap-3">
+          <p className="numeric text-xl font-extrabold">{formatPrice(property.price)}</p>
+          <span className="flex shrink-0 items-center gap-1 text-[11px] font-bold text-terracotta">
             {t('viewDetails')} <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
+        </div>
+        <div className={cn('mt-4 grid gap-2', infoGridClass)}>
+          {infoBoxes.map((box) => (
+            <div key={box.label} className="rounded-xl bg-stone px-3 py-2.5">
+              <p className="flex items-center gap-1.5 text-[13px] font-extrabold">
+                <box.icon className="h-4 w-4 shrink-0 text-terracotta" />
+                <span className="truncate">{box.value}</span>
+              </p>
+              <p className="mt-1 text-[9px] font-bold uppercase tracking-[.13em] text-ink/45">
+                {box.label}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </article>
