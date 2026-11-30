@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { properties as staticProperties, propertyTypes } from '@/data/properties'
+import { articles } from '@/data/articles'
 import { Button, ButtonLink } from '@/components/ui/button'
 import { FeaturedCard } from '@/components/property/featured-card'
 import { SectionHeading } from '@/components/ui/section-heading'
@@ -32,11 +33,7 @@ import { useLocale } from '@/i18n/locale-provider'
 import type { Property } from '@/types/property'
 import type { ProjectVideo } from '@/types/video'
 
-const journalImages = [
-  'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85',
-  'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85',
-  'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85',
-]
+const journalImages = articles.map((article) => article.heroImage)
 
 // `properties` is the live catalogue passed by the server page; the static
 // catalogue is the fallback when no database is configured.
@@ -61,18 +58,21 @@ export function HomePage({
   useCardAutoSlide(featuredScrollerRef, '[data-featured-card]', !featuredExpanded)
   const journal = [
     {
+      slug: articles[0]?.slug ?? '',
       category: t('journal.categoryFieldNotes'),
       title: t('journal.titleNeighbourhood'),
       date: t('journal.readMinutes05'),
       image: journalImages[0] ?? '',
     },
     {
+      slug: articles[1]?.slug ?? '',
       category: t('journal.categoryBetterBrief'),
       title: t('journal.titleFiveQuestions'),
       date: t('journal.readMinutes07'),
       image: journalImages[1] ?? '',
     },
     {
+      slug: articles[2]?.slug ?? '',
       category: t('journal.categoryInsideGrove'),
       title: t('journal.titleChangingLight'),
       date: t('journal.readMinutes04'),
@@ -369,7 +369,7 @@ export function HomePage({
             <div className="mt-12 grid gap-8 md:grid-cols-3">
               {journal.map((item, index) => (
                 <Reveal key={item.title} delay={index * 0.08}>
-                  <Link href="/journal" className="group block">
+                  <Link href={`/journal/${item.slug}`} className="group block">
                     <div className="image-frame aspect-[4/3] rounded-panel">
                       <Image
                         src={item.image}

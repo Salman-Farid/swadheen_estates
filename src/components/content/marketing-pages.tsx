@@ -13,6 +13,7 @@ import { localizedText } from '@/i18n/localize'
 import { RequestForm } from '@/components/content/request-form'
 import { PropertyCard } from '@/components/property/property-card'
 import { properties } from '@/data/properties'
+import { articles, getArticle } from '@/data/articles'
 import { ProjectGallery } from '@/components/project/project-gallery'
 import type { Property } from '@/types/property'
 import type { Project } from '@/types/project'
@@ -256,35 +257,9 @@ export function ContactPage() {
 }
 
 export function JournalPage() {
-  const { t } = useLocale()
-  // The journal shows the same real editorial notes as the homepage preview
-  // (design audit fix, 2026-11-28). It previously generated fake article
-  // cards from property listings — templated titles that only swapped the
-  // area name, sequential 04–09 minute read times, and titles that did not
-  // match the homepage's journal section.
-  const articles = [
-    {
-      category: t('journal.categoryFieldNotes'),
-      title: t('journal.titleNeighbourhood'),
-      date: t('journal.readMinutes05'),
-      image:
-        'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85',
-    },
-    {
-      category: t('journal.categoryBetterBrief'),
-      title: t('journal.titleFiveQuestions'),
-      date: t('journal.readMinutes07'),
-      image:
-        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85',
-    },
-    {
-      category: t('journal.categoryInsideGrove'),
-      title: t('journal.titleChangingLight'),
-      date: t('journal.readMinutes04'),
-      image:
-        'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85',
-    },
-  ]
+  const { t, locale } = useLocale()
+  // Cards come from the real article catalogue (src/data/articles) — each
+  // card links to its full article page with body text and images.
   return (
     <div className="min-h-screen">
       <Header />
@@ -297,25 +272,134 @@ export function JournalPage() {
         </h1>
         <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((article, index) => (
-            <Reveal key={article.title} delay={index * 0.04}>
-              <article>
-                <div className="image-frame aspect-[4/3] rounded-panel">
+            <Reveal key={article.slug} delay={index * 0.04}>
+              <Link href={`/journal/${article.slug}`} className="group block">
+                <article>
+                  <div className="image-frame aspect-[4/3] rounded-panel">
+                    <Image
+                      src={article.heroImage}
+                      alt={t(article.titleKey)}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="mt-5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
+                    <span>{t(article.categoryKey)}</span>
+                    <span className="text-ink/40">{t(article.readKey)}</span>
+                  </div>
+                  <h2 className="display-type mt-3 transition group-hover:text-terracotta">
+                    {t(article.titleKey)}
+                  </h2>
+                  <p className="mt-3 text-sm leading-7 text-ink/60">
+                    {article.content[locale].excerpt}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold">
+                    {t('journal.readFull')} <ArrowUpRight className="h-3.5 w-3.5 text-terracotta" />
+                  </span>
+                </article>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+export function JournalArticlePage({ slug }: { slug: string }) {
+  const { t, locale } = useLocale()
+  const article = getArticle(slug)
+  if (!article) {
+    return (
+      <div className="min-h-screen">
+        <Header />
+        <main className="container-shell section-space">
+          <Link href="/journal" className="text-sm font-bold text-terracotta">
+            ← {t('journal.backToJournal')}
+          </Link>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+  const content = article.content[locale]
+  const others = articles.filter((item) => item.slug !== article.slug)
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <main className="container-shell section-space">
+        <div className="mx-auto max-w-3xl">
+          <Link
+            href="/journal"
+            className="inline-flex items-center gap-2 text-sm font-bold text-terracotta"
+          >
+            ← {t('journal.backToJournal')}
+          </Link>
+          <div className="mt-10 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
+            <span>{t(article.categoryKey)}</span>
+            <span className="text-ink/40">{t(article.readKey)}</span>
+          </div>
+          <h1 className="display-type mt-4">{t(article.titleKey)}</h1>
+          <p className="mt-6 text-base leading-8 text-ink/70">{content.excerpt}</p>
+        </div>
+        <div className="image-frame relative mx-auto mt-10 aspect-[16/9] max-w-5xl rounded-panel">
+          <Image
+            src={article.heroImage}
+            alt={t(article.titleKey)}
+            fill
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover"
+          />
+        </div>
+        <div className="mx-auto max-w-3xl">
+          {content.sections.map((section, index) => (
+            <section key={section.heading}>
+              <h2 className="display-type mt-12">{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className="mt-4 leading-8 text-ink/70">
+                  {paragraph}
+                </p>
+              ))}
+              {index === 1 && (
+                <div className="image-frame relative mt-10 aspect-[16/9] rounded-panel">
                   <Image
-                    src={article.image}
-                    alt={article.title}
+                    src={article.bodyImage}
+                    alt=""
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, 768px"
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
-                  <span>{article.category}</span>
-                  <span className="text-ink/40">{article.date}</span>
-                </div>
-                <h2 className="display-type mt-3">{article.title}</h2>
-              </article>
-            </Reveal>
+              )}
+            </section>
           ))}
+          <div className="mt-16 border-t border-line pt-10">
+            <p className="eyebrow">{t('journal.moreStories')}</p>
+            <div className="mt-6 grid gap-8 sm:grid-cols-2">
+              {others.map((other) => (
+                <Link key={other.slug} href={`/journal/${other.slug}`} className="group block">
+                  <div className="image-frame aspect-[4/3] rounded-panel">
+                    <Image
+                      src={other.heroImage}
+                      alt={t(other.titleKey)}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="mt-4 flex items-center justify-between text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
+                    <span>{t(other.categoryKey)}</span>
+                    <span className="text-ink/40">{t(other.readKey)}</span>
+                  </div>
+                  <h3 className="display-type mt-2 transition group-hover:text-terracotta">
+                    {t(other.titleKey)}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </main>
       <Footer />
