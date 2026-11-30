@@ -19,7 +19,7 @@ import {
   Sofa,
   Waves,
 } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { formatPrice } from '@/lib/format'
@@ -125,26 +125,27 @@ function PropertyCardCarousel({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        <AnimatePresence mode="wait" initial={false}>
+        {images.map((src, index) => (
           <motion.div
-            key={images[activeIndex]}
-            initial={enabled && !reducedMotion ? { opacity: 0 } : false}
-            animate={{ opacity: 1 }}
-            exit={enabled && !reducedMotion ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.7 }}
+            key={`${src}-${index}`}
+            initial={false}
+            animate={{ opacity: index === activeIndex ? 1 : 0 }}
+            transition={{ duration: enabled && !reducedMotion ? 0.45 : 0 }}
             className="absolute inset-0"
+            style={{ pointerEvents: index === activeIndex ? 'auto' : 'none' }}
+            aria-hidden={index !== activeIndex}
           >
             <Image
-              src={images[activeIndex] ?? property.image}
+              src={src}
               alt={localizedText(property.title, property.titleBn, locale)}
               fill
               sizes={sizes}
-              priority={priority}
+              priority={priority && index === 0}
               className="object-cover"
               style={{ objectPosition: `${property.focalPoint.x}% ${property.focalPoint.y}%` }}
             />
           </motion.div>
-        </AnimatePresence>
+        ))}
       </Link>
       {enabled && showThumbnails && (
         <div

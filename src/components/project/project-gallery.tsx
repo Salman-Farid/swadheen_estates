@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
@@ -24,25 +24,29 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
 
   return (
     <div className="absolute inset-0">
-      <AnimatePresence mode="wait" initial={false}>
+      {slides.map((src, index) => (
         <motion.div
-          key={slides[active]}
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.99 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          key={`${src}-${index}`}
+          initial={false}
+          animate={{
+            opacity: index === active ? 1 : 0,
+            scale: index === active ? 1 : 1.04,
+          }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
+          style={{ pointerEvents: index === active ? 'auto' : 'none' }}
+          aria-hidden={index !== active}
         >
           <Image
-            src={slides[active] ?? slides[0] ?? '/icon.svg'}
-            alt={`${title} image ${active + 1}`}
+            src={src}
+            alt={`${title} image ${index + 1}`}
             fill
-            priority={active === 0}
+            priority={index === 0}
             sizes="100vw"
             className="object-cover"
           />
         </motion.div>
-      </AnimatePresence>
+      ))}
       <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/30 to-transparent" />
       <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col items-stretch gap-2 sm:bottom-7 sm:left-10 sm:right-10 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <div className="flex max-w-full gap-1.5 overflow-x-auto rounded-xl border border-white/20 bg-ink/25 p-1.5 backdrop-blur-md sm:max-w-[70%]">

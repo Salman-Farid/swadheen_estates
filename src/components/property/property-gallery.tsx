@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useMotionPreferences } from '@/experience/motion/motion-provider'
@@ -41,20 +41,24 @@ export function PropertyGallery({
 
   return (
     <div className="image-frame relative aspect-[4/3] overflow-hidden rounded-panel sm:aspect-[16/10]">
-      <AnimatePresence mode="wait" initial={false}>
+      {slides.map((src, index) => (
         <motion.div
-          key={slides[active]}
-          initial={reducedMotion ? false : { opacity: 0, scale: 1.03 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+          key={`${src}-${index}`}
+          initial={false}
+          animate={{
+            opacity: index === active ? 1 : 0,
+            scale: index === active ? 1 : 1.03,
+          }}
+          transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
+          style={{ pointerEvents: index === active ? 'auto' : 'none' }}
+          aria-hidden={index !== active}
         >
           <Image
-            src={slides[active] ?? slides[0] ?? '/icon.svg'}
-            alt={`${title} — image ${active + 1} of ${slides.length}`}
+            src={src}
+            alt={`${title} — image ${index + 1} of ${slides.length}`}
             fill
-            priority={active === 0}
+            priority={index === 0}
             sizes="(max-width: 640px) 100vw, 64vw"
             className="object-cover"
             style={
@@ -64,7 +68,7 @@ export function PropertyGallery({
             }
           />
         </motion.div>
-      </AnimatePresence>
+      ))}
 
       {/* Multi-image selector — top-left corner */}
       <div className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] gap-1.5 overflow-x-auto rounded-xl border border-white/25 bg-ink/45 p-1.5 backdrop-blur-md">
