@@ -39,7 +39,7 @@ export function RequestForm() {
 
   if (status === 'success')
     return (
-      <div className="rounded-panel border border-line bg-paper p-8 text-center shadow-soft sm:p-14">
+      <div className="rounded-panel border border-line bg-paper p-8 text-center sm:p-14">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--available)/.12)] text-[hsl(var(--available))]">
           <CheckCircle2 className="h-8 w-8" />
         </div>
@@ -62,7 +62,7 @@ export function RequestForm() {
     )
 
   return (
-    <form onSubmit={submit} className="rounded-panel border border-line bg-paper p-5 shadow-soft sm:p-8">
+    <form onSubmit={submit} className="rounded-panel border border-line bg-paper p-5 sm:p-8">
       <div className="flex items-center justify-between border-b border-line pb-5">
         <div>
           <p className="eyebrow">{t('form.stepOf', { step, total: 2 })}</p>

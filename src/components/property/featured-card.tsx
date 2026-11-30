@@ -49,7 +49,7 @@ export function FeaturedCard({
           : 'grid-cols-1'
 
   return (
-    <article className="group h-full rounded-panel border border-line bg-paper p-3 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-float">
+    <article className="group h-full rounded-panel border border-line bg-paper p-3 transition duration-300">
       <Link href={`/properties/${property.slug}`} className="flex h-full flex-col">
         <div className="image-frame aspect-[4/3] overflow-hidden rounded-[1.1rem]">
           <Image

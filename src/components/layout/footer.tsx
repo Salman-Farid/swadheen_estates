@@ -9,7 +9,7 @@ import { useLocale } from '@/i18n/locale-provider'
 export function Footer() {
   const { t } = useLocale()
   return (
-    <footer className="bg-stone pb-8 pt-20 text-ink">
+    <footer className="border-t border-line bg-paper pb-8 pt-20 text-ink">
       <div className="container-shell">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_.8fr_.8fr_1fr]">
           <div>
@@ -53,7 +53,7 @@ export function Footer() {
               </Link>
             </div>
           </div>
-          <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
+          <div className="rounded-panel border border-line bg-paper p-6">
             <p className="font-display text-2xl">{t('footer.betterWayTitle')}</p>
             <p className="mt-2 text-sm leading-6 text-ink/60">{t('footer.betterWayCopy')}</p>
             <Link

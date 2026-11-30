@@ -288,7 +288,7 @@ export function PropertyDetailPage({
           </div>
           <EnquiryCard property={property} />
         </div>
-        <section className="border-t border-line bg-stone py-20">
+        <section className="border-t border-line bg-paper py-20">
           <div className="container-shell">
             <div className="flex items-end justify-between">
               <div>

@@ -280,7 +280,7 @@ export function PropertyCard({
 
   if (variant === 'list')
     return (
-      <article className="group grid gap-5 rounded-panel border border-line bg-paper p-3 shadow-soft transition hover:-translate-y-0.5 hover:shadow-float sm:grid-cols-[240px_1fr] md:grid-cols-[280px_1fr]">
+      <article className="group grid gap-5 rounded-panel border border-line bg-paper p-3 transition sm:grid-cols-[240px_1fr] md:grid-cols-[280px_1fr]">
         <div className="image-frame aspect-[4/3] rounded-[1rem] sm:aspect-auto">
           <PropertyCardCarousel
             property={property}
@@ -364,8 +364,8 @@ export function PropertyCard({
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col rounded-panel border border-line bg-paper p-3 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-float',
-        variant === 'map' && 'w-72 shadow-float',
+        'group relative flex h-full flex-col rounded-panel border border-line bg-paper p-3 transition duration-300',
+        variant === 'map' && 'w-72',
       )}
     >
       <div className="image-frame aspect-[4/3] rounded-[1.1rem]">

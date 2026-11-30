@@ -152,7 +152,7 @@ export function YouTubeShowcase({ videos }: { videos: ProjectVideo[] }) {
   return (
     <>
       {shorts.length > 0 && (
-        <section className="section-space bg-stone">
+        <section className="section-space bg-paper">
           <div className="container-shell">
             <SectionHeading
               eyebrow="From the field · YouTube Shorts"
@@ -221,7 +221,7 @@ export function YouTubeShowcase({ videos }: { videos: ProjectVideo[] }) {
         </section>
       )}
       {featuredFilm && (
-        <section className="section-space border-y border-line bg-white/70 text-ink shadow-soft backdrop-blur-2xl dark:border-white/10 dark:bg-paper/10">
+        <section className="section-space border-y border-line bg-paper text-ink">
           <div className="container-shell">
             <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
               <Reveal>

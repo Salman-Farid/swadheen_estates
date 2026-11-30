@@ -116,29 +116,29 @@ export function AboutPage() {
             </p>
           </div>
         </section>
-        <section className="section-space bg-stone">
+        <section className="section-space bg-paper">
           <div className="container-shell">
             <p className="eyebrow">{t('about.bringEyebrow')}</p>
             <h2 className="display-type one-line-title mt-4">
               {t('about.bringTitle1')} {t('about.bringTitle2')}
             </h2>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
+              <div className="rounded-panel border border-line bg-paper p-6">
                 <Sparkles className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point1Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point1Copy')}</p>
               </div>
-              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
+              <div className="rounded-panel border border-line bg-paper p-6">
                 <ShieldCheck className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point2Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point2Copy')}</p>
               </div>
-              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
+              <div className="rounded-panel border border-line bg-paper p-6">
                 <MapPin className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point3Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point3Copy')}</p>
               </div>
-              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
+              <div className="rounded-panel border border-line bg-paper p-6">
                 <Check className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point4Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point4Copy')}</p>
@@ -323,75 +323,88 @@ export function JournalArticlePage({ slug }: { slug: string }) {
     <div className="min-h-screen">
       <Header />
       <main className="container-shell section-space">
-        <div className="mx-auto max-w-3xl">
-          <Link
-            href="/journal"
-            className="inline-flex items-center gap-2 text-sm font-bold text-terracotta"
-          >
-            ← {t('journal.backToJournal')}
-          </Link>
-          <div className="mt-10 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
-            <span>{t(article.categoryKey)}</span>
-            <span className="text-ink/40">{t(article.readKey)}</span>
-          </div>
-          <h1 className="display-type mt-4">{t(article.titleKey)}</h1>
-          <p className="mt-6 text-base leading-8 text-ink/70">{content.excerpt}</p>
+        <Link
+          href="/journal"
+          className="inline-flex items-center gap-2 text-sm font-bold text-terracotta"
+        >
+          ← {t('journal.backToJournal')}
+        </Link>
+        <div className="mt-10 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
+          <span>{t(article.categoryKey)}</span>
+          <span className="text-ink/40">{t(article.readKey)}</span>
         </div>
-        <div className="image-frame relative mx-auto mt-10 aspect-[16/9] max-w-5xl rounded-panel">
+        <h1 className="display-type mt-4">{t(article.titleKey)}</h1>
+        <p className="mt-6 max-w-3xl text-base leading-8 text-ink/70">{content.excerpt}</p>
+        <div className="image-frame relative mt-10 aspect-[16/9] w-full rounded-panel lg:aspect-[21/9]">
           <Image
             src={article.heroImage}
             alt={t(article.titleKey)}
             fill
-            sizes="(max-width: 1024px) 100vw, 1024px"
+            sizes="100vw"
             className="object-cover"
           />
         </div>
-        <div className="mx-auto max-w-3xl">
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
           {content.sections.map((section, index) => (
-            <section key={section.heading}>
-              <h2 className="display-type mt-12">{section.heading}</h2>
+            <section
+              key={section.heading}
+              className={
+                'rounded-panel border border-line bg-paper p-7 sm:p-8' +
+                (content.sections.length % 2 === 1 && index === content.sections.length - 1
+                  ? ' lg:col-span-2'
+                  : '')
+              }
+            >
+              <h2 className="display-type">{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)} className="mt-4 leading-8 text-ink/70">
                   {paragraph}
                 </p>
               ))}
-              {index === 1 && (
-                <div className="image-frame relative mt-10 aspect-[16/9] rounded-panel">
+            </section>
+          ))}
+        </div>
+        <div className="image-frame relative mt-5 aspect-[16/9] w-full rounded-panel lg:aspect-[21/9]">
+          <Image
+            src={article.bodyImage}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="mt-16 border-t border-line pt-10">
+          <p className="eyebrow">{t('journal.moreStories')}</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {others.map((other) => (
+              <Link
+                key={other.slug}
+                href={`/journal/${other.slug}`}
+                className="group block rounded-panel border border-line bg-paper p-3"
+              >
+                <div className="image-frame aspect-[16/9] rounded-[1.1rem]">
                   <Image
-                    src={article.bodyImage}
-                    alt=""
+                    src={other.heroImage}
+                    alt={t(other.titleKey)}
                     fill
-                    sizes="(max-width: 768px) 100vw, 768px"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>
-              )}
-            </section>
-          ))}
-          <div className="mt-16 border-t border-line pt-10">
-            <p className="eyebrow">{t('journal.moreStories')}</p>
-            <div className="mt-6 grid gap-8 sm:grid-cols-2">
-              {others.map((other) => (
-                <Link key={other.slug} href={`/journal/${other.slug}`} className="group block">
-                  <div className="image-frame aspect-[4/3] rounded-panel">
-                    <Image
-                      src={other.heroImage}
-                      alt={t(other.titleKey)}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="mt-4 flex items-center justify-between text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
+                <div className="px-2 pb-2 pt-4">
+                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[.14em] text-terracotta">
                     <span>{t(other.categoryKey)}</span>
                     <span className="text-ink/40">{t(other.readKey)}</span>
                   </div>
                   <h3 className="display-type mt-2 transition group-hover:text-terracotta">
                     {t(other.titleKey)}
                   </h3>
-                </Link>
-              ))}
-            </div>
+                  <p className="mt-2 line-clamp-2 text-sm leading-7 text-ink/60">
+                    {other.content[locale].excerpt}
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </main>
@@ -467,7 +480,7 @@ export function ProjectsPage({
             </div>
           </div>
         </section>
-        <section className="bg-stone py-20">
+        <section className="bg-paper py-20">
           <div className="container-shell">
             <SectionHeading
               eyebrow={t('project.availableEyebrow')}
@@ -568,7 +581,7 @@ export function ProjectsIndex({ projects }: { projects: Project[] }) {
                 <Link
                   key={project.id}
                   href={`/projects/${project.slug}`}
-                  className="group overflow-hidden rounded-panel border border-line bg-paper shadow-soft transition hover:-translate-y-1 hover:shadow-float"
+                  className="group overflow-hidden rounded-panel border border-line bg-paper transition"
                 >
                   <div className="image-frame relative aspect-[16/10]">
                     {project.coverImage ? (

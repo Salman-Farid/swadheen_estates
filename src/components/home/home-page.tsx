@@ -205,7 +205,7 @@ export function HomePage({
             )}
           </div>
         </section>
-        <section className="section-space bg-stone">
+        <section className="section-space bg-paper">
           <div className="container-shell">
             <SectionHeading eyebrow={t('home.typesEyebrow')} title={t('home.typesTitle')} />
             <div className="mt-12 grid gap-4 lg:grid-cols-3">
@@ -288,7 +288,7 @@ export function HomePage({
             </div>
           </div>
         </section>
-        <section className="section-space border-y border-line bg-white/70 text-ink shadow-soft backdrop-blur-2xl dark:border-white/10 dark:bg-paper/10">
+        <section className="section-space border-y border-line bg-paper text-ink">
           <div className="container-shell">
             <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
               <Reveal>

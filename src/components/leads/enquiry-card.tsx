@@ -45,7 +45,7 @@ export function EnquiryCard({ property }: { property: Property }) {
   }
 
   return (
-    <aside className="self-start rounded-panel border border-line bg-stone p-5 shadow-soft sm:p-6 lg:sticky lg:top-6">
+    <aside className="self-start rounded-panel border border-line bg-paper p-5 sm:p-6 lg:sticky lg:top-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="eyebrow">{t('privateViewings')}</p>

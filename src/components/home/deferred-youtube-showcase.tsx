@@ -11,7 +11,7 @@ const YouTubeShowcase = dynamic(
   {
     ssr: false,
     loading: () => (
-      <section className="section-space bg-stone">
+      <section className="section-space bg-paper">
         <div className="container-shell">
           <SectionHeading
             eyebrow="From the field · YouTube"
@@ -63,7 +63,7 @@ export function DeferredYouTubeShowcase({ videos }: { videos: ProjectVideo[] }) 
   if (ready) return <YouTubeShowcase videos={videos} />
   return (
     <div ref={sectionRef}>
-      <section className="section-space bg-stone">
+      <section className="section-space bg-paper">
         <div className="container-shell">
           <SectionHeading
             eyebrow="From the field · YouTube"
