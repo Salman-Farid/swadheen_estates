@@ -45,11 +45,8 @@ export function PropertyGallery({
         <motion.div
           key={`${src}-${index}`}
           initial={false}
-          animate={{
-            opacity: index === active ? 1 : 0,
-            scale: index === active ? 1 : 1.03,
-          }}
-          transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          animate={{ opacity: index === active ? 1 : 0 }}
+          transition={{ duration: reducedMotion ? 0 : 0.15, ease: 'easeOut' }}
           className="absolute inset-0"
           style={{ pointerEvents: index === active ? 'auto' : 'none' }}
           aria-hidden={index !== active}
