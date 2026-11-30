@@ -104,14 +104,16 @@ export function AboutGallery({ caption, imageAlt }: { caption: string; imageAlt:
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute inset-0 flex flex-col overflow-hidden rounded-panel bg-ink p-4 text-white [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-5">
+                <div className="absolute inset-0 flex flex-col overflow-hidden rounded-panel border border-line bg-paper p-4 text-ink [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-5">
                   <p className="text-[10px] font-bold uppercase tracking-[.16em] text-terracotta">
                     {tile.location}
                   </p>
-                  <h3 className="mt-2 font-display text-base leading-snug sm:text-lg">{tile.name}</h3>
+                  <h3 className="mt-2 font-display text-base leading-snug text-moss sm:text-lg">
+                    {tile.name}
+                  </h3>
                   {tile.text !== 'mini' && (
                     <p
-                      className={`mt-2 text-[12.5px] leading-6 text-white/75 ${
+                      className={`mt-2 text-[12.5px] leading-6 text-ink/65 ${
                         tile.text === 'full' ? 'line-clamp-[8]' : 'line-clamp-3'
                       }`}
                     >
@@ -121,7 +123,7 @@ export function AboutGallery({ caption, imageAlt }: { caption: string; imageAlt:
                   <Link
                     href={`/projects/${tile.slug}`}
                     onClick={(event) => event.stopPropagation()}
-                    className="mt-auto pt-3 text-[11px] font-bold uppercase tracking-[.14em] text-white/90 underline-offset-4 hover:text-terracotta hover:underline"
+                    className="mt-auto pt-3 text-[11px] font-bold uppercase tracking-[.14em] text-terracotta underline-offset-4 hover:underline"
                   >
                     {locale === 'bn' ? 'প্রজেক্টটি দেখুন' : 'View project'}
                   </Link>
