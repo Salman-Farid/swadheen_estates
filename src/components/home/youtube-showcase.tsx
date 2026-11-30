@@ -224,12 +224,9 @@ export function YouTubeShowcase({ videos }: { videos: ProjectVideo[] }) {
         <section className="section-space border-y border-line bg-paper text-ink">
           <div className="container-shell">
             <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-              <Reveal className="lg:order-2">
-                <div className="mb-5">
-                  <p className="text-[10px] font-bold uppercase tracking-[.17em] text-terracotta">
-                    Wide films · YouTube
-                  </p>
-                  <h2 className="mt-2 whitespace-nowrap font-display text-[clamp(1.3rem,4.2vw,2.6rem)] leading-tight text-ink">
+              <Reveal className="lg:order-2 lg:-mt-6">
+                <div className="mb-4">
+                  <h2 className="whitespace-nowrap font-display text-[clamp(1.3rem,4.2vw,2.6rem)] leading-tight text-ink">
                     Stay for <em className="font-normal text-terracotta">the long view.</em>
                   </h2>
                 </div>
