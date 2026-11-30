@@ -42,9 +42,9 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
               key={item.href}
               href={item.href}
               className={cn(
-                'relative text-xs font-semibold transition hover:text-terracotta',
+                'relative text-xs font-semibold transition-colors duration-300 hover:text-terracotta after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-terracotta after:transition-transform after:duration-300 after:[transition-timing-function:cubic-bezier(.22,1,.36,1)] hover:after:scale-x-100',
                 (item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)) &&
-                  (overlay ? 'text-gold' : 'text-terracotta'),
+                  (overlay ? 'text-gold after:scale-x-100' : 'text-terracotta after:scale-x-100'),
               )}
             >
               {labels[item.label] ?? item.label}
@@ -107,7 +107,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       {open && (
         <div
           className={cn(
-            'border-t px-5 pb-7 pt-5 lg:hidden',
+            'animate-[rise-in_.38s_cubic-bezier(.22,1,.36,1)] border-t px-5 pb-7 pt-5 lg:hidden',
             overlay ? 'border-white/15 bg-ink/95' : 'border-line bg-paper',
           )}
         >

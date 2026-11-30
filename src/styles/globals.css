@@ -194,3 +194,16 @@ html[data-motion-reduced='true'] *::after {
   transition-duration: 0.01ms !important;
 }
 
+
+/* Cinematic motion layer (2026-11-30): shared keyframes. Reduced-motion is
+   already guarded above (media query + html[data-motion-reduced]). */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

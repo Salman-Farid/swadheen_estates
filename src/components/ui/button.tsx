@@ -29,7 +29,7 @@ export const Button = forwardRef<
     ref={ref}
     type={type}
     className={cn(
-      'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 active:scale-[.98] disabled:pointer-events-none disabled:opacity-45',
+      'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] active:scale-[.98] disabled:pointer-events-none disabled:opacity-45',
       styles[variant],
       sizes[size],
       className,
@@ -62,7 +62,7 @@ export function ButtonLink({
       target={target}
       rel={rel}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 active:scale-[.98]',
+        'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] active:scale-[.98]',
         styles[variant],
         sizes[size],
         className,
