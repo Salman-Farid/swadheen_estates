@@ -135,6 +135,26 @@ html[data-locale='bn'] h3.display-type:not(.journey-display) {
 html[data-locale='bn'] body {
   line-height: 1.7;
 }
+/* The journey and hero headlines keep their own component sizing, so the
+   shared scale above excludes them — they need their own leading rules.
+   Latin display leading below 1 overlaps Bengali matras and conjuncts. */
+.journey-display {
+  line-height: 1.04 !important;
+  letter-spacing: -0.02em !important;
+}
+html[data-locale='bn'] .journey-display {
+  line-height: 1.24 !important;
+  letter-spacing: -0.01em !important;
+}
+html[data-locale='bn'] .hero-display {
+  line-height: 1.24 !important;
+}
+.video-display-title {
+  line-height: 1.12 !important;
+}
+html[data-locale='bn'] .video-display-title {
+  line-height: 1.32 !important;
+}
 html[data-locale='bn'] .eyebrow {
   letter-spacing: 0.12em;
 }

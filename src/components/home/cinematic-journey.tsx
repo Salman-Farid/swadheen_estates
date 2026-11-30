@@ -121,11 +121,11 @@ function JourneyScene({
 }) {
   const { t } = useLocale()
   return (
-    <article className="relative flex h-full w-1/4 shrink-0 items-center px-[7vw] py-16">
+    <article className="relative flex h-full w-1/4 shrink-0 items-center px-[7vw] pb-16 pt-32">
       <div className="grid w-full max-w-[1320px] items-center gap-[7vw] md:grid-cols-2">
         <div className="max-w-xl">
           <p className="eyebrow text-terracotta">{t(scene.kickerKey as never)}</p>
-          <h3 className="display-type journey-display mt-5 whitespace-pre-line text-[clamp(3.5rem,6.5vw,7.2rem)] leading-[.78] tracking-[-.06em]">
+          <h3 className="display-type journey-display mt-5 whitespace-pre-line text-[clamp(3.2rem,5.6vw,6rem)]">
             {t(scene.titleKey as never)}
           </h3>
           <p className="mt-7 max-w-md text-sm leading-7 text-ink/60 sm:text-base">
@@ -243,7 +243,7 @@ export function CinematicJourney() {
               </div>
               <div className="p-6">
                 <p className="eyebrow">{t(scene.kickerKey as never)}</p>
-                <h3 className="display-type journey-display mt-3 whitespace-pre-line text-5xl leading-[.82]">
+                <h3 className="display-type journey-display mt-3 whitespace-pre-line text-5xl">
                   {t(scene.titleKey as never)}
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-ink/60">{t(scene.copyKey as never)}</p>

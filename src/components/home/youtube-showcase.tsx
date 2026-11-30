@@ -50,7 +50,7 @@ function YouTubeFrame({ video, className }: { video: ProjectVideo; className?: s
               <span className="block text-[10px] font-bold uppercase tracking-[.17em] text-gold">
                 {video.projectName}
               </span>
-              <span className="mt-2 block font-display text-3xl leading-none">{video.title}</span>
+              <span className="video-display-title mt-2 block font-display text-3xl">{video.title}</span>
             </span>
             <ArrowUpRight className="h-5 w-5 shrink-0 text-gold" />
           </span>
