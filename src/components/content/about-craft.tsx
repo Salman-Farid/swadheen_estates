@@ -62,27 +62,15 @@ export function AboutCraft() {
                   imageLeft ? 'lg:order-1' : 'lg:order-2',
                 )}
               >
-                {section.blend ? (
-                  <div className="relative aspect-[4/3] w-full max-w-[500px]">
-                    <Image
-                      src={`https://images.unsplash.com/${section.img}?auto=format&fit=crop&w=1400&q=85`}
-                      alt={t(`about.craft${section.key}Title` as never)}
-                      fill
-                      sizes="(max-width: 1024px) 90vw, 500px"
-                      className="object-cover [mask-image:radial-gradient(ellipse_92%_92%_at_50%_50%,black_62%,transparent_98%)]"
-                    />
-                  </div>
-                ) : (
-                  <div className="relative aspect-[4/3] w-full max-w-[500px] overflow-hidden rounded-[2rem]">
-                    <Image
-                      src={`https://images.unsplash.com/${section.img}?auto=format&fit=crop&w=1400&q=85`}
-                      alt={t(`about.craft${section.key}Title` as never)}
-                      fill
-                      sizes="(max-width: 1024px) 90vw, 500px"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
+                <div className="relative aspect-[4/3] w-full max-w-[500px] overflow-hidden rounded-[2rem]">
+                  <Image
+                    src={`https://images.unsplash.com/${section.img}?auto=format&fit=crop&w=1400&q=85`}
+                    alt={t(`about.craft${section.key}Title` as never)}
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 500px"
+                    className="object-cover"
+                  />
+                </div>
               </Reveal>
               <div
                 className={cn(
