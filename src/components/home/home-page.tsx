@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -12,8 +13,9 @@ import {
   Quote,
   Sparkles,
   Waves,
+  X,
 } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { properties as staticProperties, propertyTypes } from '@/data/properties'
 import { articles } from '@/data/articles'
 import { Button, ButtonLink } from '@/components/ui/button'
@@ -41,6 +43,20 @@ const defaultHeroImages = [
   'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90',
 ]
 
+// The 360° panorama viewer (three.js) loads only when a visitor opens the
+// virtual tour, so the home page stays light.
+const TourCanvas = dynamic(
+  () => import('@/components/experience/interactive-canvas').then((module) => module.TourCanvas),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full items-center justify-center text-xs font-bold text-white/60">
+        Loading panorama…
+      </div>
+    ),
+  },
+)
+
 export function HomePage({
   properties = staticProperties,
   videos = projectVideos,
@@ -54,6 +70,21 @@ export function HomePage({
   const featuredAll = properties.filter((property) => property.featured)
   const featured = featuredAll.slice(0, 4)
   const [featuredExpanded, setFeaturedExpanded] = useState(false)
+  const [tourOpen, setTourOpen] = useState(false)
+  const tourProperty = properties[7] ?? properties[0]
+  useEffect(() => {
+    if (!tourOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setTourOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [tourOpen])
   const featuredScrollerRef = useRef<HTMLDivElement | null>(null)
   useCardAutoSlide(featuredScrollerRef, '[data-featured-card]', !featuredExpanded)
   const journal = [
@@ -301,11 +332,16 @@ export function HomePage({
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-ink/25" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-20 w-20 animate-pulse-ring items-center justify-center rounded-full bg-paper text-ink shadow-float">
+                  <button
+                    type="button"
+                    onClick={() => setTourOpen(true)}
+                    aria-label={t('home.tourBadge')}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <span className="flex h-20 w-20 animate-pulse-ring items-center justify-center rounded-full bg-paper text-ink shadow-float transition hover:scale-105">
                       <Play className="ml-1 h-6 w-6 fill-current" />
                     </span>
-                  </div>
+                  </button>
                   <div className="absolute bottom-5 left-5 rounded-full bg-ink/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-white backdrop-blur">
                     {t('home.tourBadge')}
                   </div>
@@ -346,14 +382,47 @@ export function HomePage({
                       {t('home.tourCheck4')}
                     </li>
                   </ul>
-                  <ButtonLink href="/properties/the-grove-3a#experience" variant="primary" className="mt-9">
+                  <Button variant="primary" className="mt-9" onClick={() => setTourOpen(true)}>
                     {t('home.tourCta')} <ArrowUpRight className="h-4 w-4" />
-                  </ButtonLink>
+                  </Button>
                 </div>
               </Reveal>
             </div>
           </div>
         </section>
+        {tourOpen && tourProperty && (
+          <div
+            className="fixed inset-0 z-[100] flex flex-col bg-ink"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('home.tourBadge')}
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-4 text-white">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/60">
+                  {t('home.tourBadge')}
+                </p>
+                <p className="mt-1 font-display text-lg leading-tight">
+                  {locale === 'bn' && tourProperty.titleBn ? tourProperty.titleBn : tourProperty.title}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTourOpen(false)}
+                aria-label={t('home.tourBadge')}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="relative flex-1">
+              <TourCanvas panoramaUrl={tourProperty.gallery[1] ?? tourProperty.image} />
+              <p className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/60 px-4 py-2 text-[11px] font-bold text-white backdrop-blur">
+                {t('exp.dragHint')}
+              </p>
+            </div>
+          </div>
+        )}
         <DeferredYouTubeShowcase videos={videos} />
         <section className="section-space">
           <div className="container-shell">
