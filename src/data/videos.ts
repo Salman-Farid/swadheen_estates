@@ -1,6 +1,6 @@
 import type { ProjectVideo, VideoKind } from '@/types/video'
 
-const projectName = 'Swadheen Estates'
+const projectName = 'Elite Royal Homes'
 
 export const projectVideos: ProjectVideo[] = [
   {
@@ -9,7 +9,7 @@ export const projectVideos: ProjectVideo[] = [
     projectName,
     kind: 'SHORT',
     title: 'A closer look at home',
-    description: 'A vertical field note from Swadheen Estates.',
+    description: 'A vertical field note from Elite Royal Homes.',
     youtubeUrl: 'https://www.youtube.com/shorts/uYqTlMWMnZk',
     youtubeId: 'uYqTlMWMnZk',
     thumbnailUrl: 'https://i.ytimg.com/vi/uYqTlMWMnZk/hqdefault.jpg',

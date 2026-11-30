@@ -12,15 +12,15 @@ import { env } from '@/lib/env'
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  title: { default: 'স্বাধীন এস্টেটস — জায়গার অনুভূতির বাড়ি', template: '%s · স্বাধীন এস্টেটস' },
+  title: { default: 'Elite Royal Homes — আপনার পছন্দের বাড়ি, ফ্ল্যাট ও জমি', template: '%s · Elite Royal Homes' },
   description:
-    'ঢাকায় নির্বাচিত জমি, বাড়ি এবং ফ্ল্যাট। পরিষ্কার তথ্য, সত্যিকারের মানুষ ও গোছানো বাড়ি।',
-  applicationName: 'স্বাধীন এস্টেটস',
+    'ঢাকায় যাচাই করা জমি, বাড়ি ও ফ্ল্যাট। সঠিক তথ্য ও স্বচ্ছ দাম।',
+  applicationName: 'Elite Royal Homes',
   keywords: ['ঢাকার রিয়েল এস্টেট', 'ঢাকায় ফ্ল্যাট', 'জমি বিক্রি', 'বাংলাদেশে বাড়ি'],
   openGraph: {
     type: 'website',
-    siteName: 'স্বাধীন এস্টেটস',
-    title: 'জায়গার অনুভূতির বাড়ি',
+    siteName: 'Elite Royal Homes',
+    title: 'আপনার পছন্দের বাড়ি, ফ্ল্যাট ও জমি',
     description: 'যত্ন নিয়ে নির্বাচিত জমি, বাড়ি এবং ফ্ল্যাট।',
   },
   robots: { index: true, follow: true },

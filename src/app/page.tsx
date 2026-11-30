@@ -20,7 +20,7 @@ export default async function Page() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Organization',
-          name: 'Swadheen Estates',
+          name: 'Elite Royal Homes',
           url: env.NEXT_PUBLIC_SITE_URL,
           description: 'Thoughtfully selected land, houses and apartments across Dhaka.',
         }}

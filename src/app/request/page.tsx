@@ -3,7 +3,7 @@ import { RequestPage } from '@/components/content/marketing-pages'
 
 export const metadata: Metadata = {
   title: 'Start a conversation',
-  description: 'Tell Swadheen Estates what you are looking for.',
+  description: 'Tell Elite Royal Homes what you are looking for.',
 }
 
 export default function Page() {

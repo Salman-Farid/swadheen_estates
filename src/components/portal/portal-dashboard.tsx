@@ -41,7 +41,7 @@ export function PortalDashboard() {
     <div className="min-h-screen bg-stone/45">
       <header className="border-b border-line bg-paper">
         <div className="container-shell flex h-[76px] items-center justify-between">            <Link href="/" className="text-xs font-extrabold tracking-[.18em]">
-            SWADHEEN <span className="font-normal tracking-normal text-ink/40">/ {t('portal.mySpace')}</span>
+            <span className="text-sm font-semibold italic tracking-normal">Elite Royal Homes</span> <span className="font-normal tracking-normal text-ink/40">/ {t('portal.mySpace')}</span>
           </Link>
           <div className="flex items-center gap-3">
             <NotificationBell scope="user" tone="stone" />

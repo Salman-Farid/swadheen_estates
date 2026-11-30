@@ -5,7 +5,7 @@ import { getPublicProjects } from '@/features/listings/services/public-listings'
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Land and home projects by Swadheen Estates across Dhaka.',
+  description: 'Land and home projects by Elite Royal Homes across Dhaka.',
 }
 
 // Refresh every minute so admin-created projects appear without a redeploy.

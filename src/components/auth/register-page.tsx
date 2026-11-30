@@ -27,7 +27,7 @@ export function RegisterPageContent({ nextPath }: { nextPath: string }) {
               <p className="mt-6 text-sm leading-7 text-paper/55">{t('register.panelCopy')}</p>
             </div>
           </div>
-          <p className="text-[10px] uppercase tracking-[.18em] text-paper/35">Swadheen Estates · Dhaka</p>
+          <p className="text-[10px] uppercase tracking-[.18em] text-paper/35">Elite Royal Homes · Dhaka</p>
         </div>
       </section>
       <section className="flex items-center justify-center bg-paper px-6 py-12">

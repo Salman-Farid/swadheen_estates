@@ -19,13 +19,8 @@ export function Logo({ inverse = false }: { inverse?: boolean }) {
         />
         <span className={`absolute h-1.5 w-1.5 rounded-full ${inverse ? 'bg-gold' : 'bg-terracotta'}`} />
       </span>
-      <span className="flex flex-col leading-none">
-        <span className="text-[13px] font-extrabold tracking-[.18em]">SWADHEEN</span>
-        <span
-          className={`mt-1 text-[8px] font-semibold uppercase tracking-[.27em] ${inverse ? 'text-white/60' : 'text-ink/55'}`}
-        >
-          {t('logo.estates')}
-        </span>
+      <span className="text-[19px] font-semibold italic leading-none tracking-[.01em]">
+        Elite Royal Homes
       </span>
     </Link>
   )

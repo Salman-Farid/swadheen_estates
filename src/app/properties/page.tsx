@@ -9,7 +9,7 @@ import { getPublishedProperties } from '@/features/listings/services/public-list
 
 export const metadata: Metadata = {
   title: 'Properties',
-  description: 'Explore verified land, houses and apartments selected by Swadheen Estates.',
+  description: 'Explore verified land, houses and apartments selected by Elite Royal Homes.',
 }
 
 // Re-read the catalogue every minute so admin edits and additions go live

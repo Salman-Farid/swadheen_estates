@@ -44,11 +44,11 @@ export const properties: Property[] = [
     image: images.grove,
     gallery: [images.grove, images.interior, images.kitchen, images.terrace],
     summary: 'A quiet, light-filled residence shaped around a planted courtyard.',
-    summaryBn: 'সবুজ আঙিনা ঘিরে গোছানো শান্ত, আলোভরা একটি বাসস্থান।',
+    summaryBn: 'সবুজে ঘেরা আঙিনা ও পর্যাপ্ত প্রাকৃতিক আলোসহ একটি সুন্দর আবাসন।',
     description:
       'The Grove is a low-density collection of 48 residences with generous proportions, shaded terraces and materials chosen to age with grace. Residence 3A opens to the south-east, with a long living room, private study nook and a kitchen made for slow mornings.',
     descriptionBn:
-      'দ্য গ্রোভ হলো ৪৮টি বিশাল বাসস্থানের একটি নিম্ন-ঘনত্বের সংগ্রহ — ছায়াযুক্ত টেরেস আর সময়ের সঙ্গে মানিয়ে নেওয়া উপকরণ। রেসিডেন্স ৩এ খোলে দক্ষিণ-পূর্ব দিকে: লম্বা বসার ঘর, নিজস্ব পড়ার কোণ আর ধীর সকালের জন্য বানানো একটি রান্নাঘর।',
+      'দ্য গ্রোভে রয়েছে ৪৮টি আবাসিক ইউনিট। প্রতিটি বাড়িতে রয়েছে খোলামেলা টেরেস এবং মানসম্মত নির্মাণসামগ্রী। রেসিডেন্স ৩এ দক্ষিণ-পূর্বমুখী। এতে রয়েছে প্রশস্ত বসার ঘর, পড়ার জন্য আলাদা জায়গা এবং আধুনিক রান্নাঘর।',
     amenities: [...commonAmenities, 'Landscaped courtyard', 'Residents lounge'],
     amenitiesBn: [...commonAmenitiesBn, 'সাজানো আঙিনা', 'বাসিন্দাদের লাউঞ্জ'],
     badges: ['Featured', 'New release'],
@@ -81,11 +81,11 @@ export const properties: Property[] = [
     image: images.villa,
     gallery: [images.villa, images.garden, images.interior, images.terrace],
     summary: 'A private family home where the garden is the centre of every room.',
-    summaryBn: 'এমন একটি নিজস্ব পারিবারিক বাড়ি যেখানে বাগানই প্রতিটি ঘরের কেন্দ্র।',
+    summaryBn: 'পরিবারের জন্য তৈরি একটি বাড়ি, যার চারপাশে রয়েছে নিজস্ব বাগান।',
     description:
       'A composed three-level home set behind a mature garden in one of Gulshan’s most peaceful pockets. Double-height living spaces, an internal courtyard and a generous roof terrace make the house feel open without giving up privacy.',
     descriptionBn:
-      'গুলশানের সবচেয়ে শান্ত একটি কোণে, পুরোনো বাগানের আড়ালে গোছানো তিনতলা একটি বাড়ি। ডাবল-হাইট বসার ঘর, অভ্যন্তরীণ আঙিনা আর বিশাল ছাদ-টেরেস গোপনীয়তা না ছেড়েই বাড়িটিকে উন্মুক্ত মনে করায়।',
+      'গুলশানের নিরিবিলি এলাকায় অবস্থিত একটি পরিকল্পিত তিনতলা বাড়ি, যার চারপাশে রয়েছে পুরোনো গাছপালা। ডাবল-হাইট বসার ঘর, অভ্যন্তরীণ আঙিনা ও বিশাল ছাদ-টেরেস থাকায় গোপনীয়তা বজায় রেখেই বাড়িটি খোলামেলা লাগে।',
     amenities: [
       'Private garden',
       'Staff quarters',
@@ -127,11 +127,11 @@ export const properties: Property[] = [
     image: images.land,
     gallery: [images.land, images.garden, images.facade],
     summary: 'A rare, park-facing parcel with a clear title and a generous frontage.',
-    summaryBn: 'পরিষ্কার দলিল ও বিস্তৃত সামনের দিকসহ পার্কমুখী বিরল একটি জমি।',
+    summaryBn: 'পার্কের সামনে অবস্থিত একটি জমি, যার দলিলপত্র যাচাই করা হয়েছে এবং সামনের অংশ প্রশস্ত।',
     description:
       'A 5-katha parcel with a quiet green edge, regular dimensions and straightforward access from the 40-foot road. Documentation is available for review with our land advisory team.',
     descriptionBn:
-      '৫ কাঠা জমি, শান্ত সবুজ ধার, নিয়মিত মাপ আর ৪০ ফুট রোড থেকে সরাসরি প্রবেশ। আমাদের জমি-পরামর্শ দলের সঙ্গে দলিলপত্র দেখে নেওয়া যায়।',
+      '৫ কাঠা জমি, চারপাশে সবুজ পরিবেশ, নিয়মিত মাপ এবং ৪০ ফুট রোড থেকে সরাসরি প্রবেশের সুবিধা। দলিলপত্র আমাদের জমি-পরামর্শ টিমের সঙ্গে দেখে নিতে পারবেন।',
     amenities: ['Clear title', '40 ft road', 'Park-facing', 'Utility connections nearby'],
     amenitiesBn: ['পরিষ্কার দলিল', '৪০ ফুট রোড', 'পার্কমুখী', 'কাছেই সংযোগ সুবিধা'],
     badges: ['Clear title', 'Price guide'],
@@ -165,7 +165,7 @@ export const properties: Property[] = [
     description:
       'The South Terrace is a bright, efficient family home in a low-rise building with a shared garden and easy access to schools, parks and the airport road.',
     descriptionBn:
-      'সাউথ টেরেস হলো নিম্ন-উচ্চতার ভবনে উজ্জ্বল, সুবিন্যস্ত একটি পারিবারিক বাড়ি — পাশে সবার জন্য খোলা বাগান, স্কুল-পার্ক ও এয়ারপোর্ট রোডে সহজ প্রবেশ।',
+      'সাউথ টেরেস কম উচ্চতার ভবনে উজ্জ্বল ও সুবিন্যস্ত একটি পারিবারিক অ্যাপার্টমেন্ট। পাশে সবার জন্য খোলা বাগান রয়েছে, আর স্কুল, পার্ক ও এয়ারপোর্ট রোডে যাওয়া সহজ।',
     amenities: [...commonAmenities, 'Children’s play area', 'Rooftop garden'],
     amenitiesBn: [...commonAmenitiesBn, 'শিশুদের খেলার জায়গা', 'ছাদবাগান'],
     badges: ['Booked'],
@@ -195,11 +195,11 @@ export const properties: Property[] = [
     image: images.interior,
     gallery: [images.interior, images.kitchen, images.grove],
     summary: 'An upcoming address with a shaded park-side arrival and tailored interiors.',
-    summaryBn: 'ছায়াযুক্ত পার্কমুখী প্রবেশপথ আর নিজের মতো গোছানো অভ্যন্তরের ইচ্ছার ঠিকানা।',
+    summaryBn: 'শান্ত প্রবেশ-আঙিনা আর বিশাল বারান্দাসহ ২৪টি অ্যাপার্টমেন্টের একটি সংগ্রহ।',
     description:
       'A limited collection of 24 apartments, designed for easy city living with a quiet arrival court, generous balconies and flexible rooms for work and rest.',
     descriptionBn:
-      '২৪টি অ্যাপার্টমেন্টের সীমিত সংগ্রহ — শান্ত প্রবেশ-আঙিনা, বিশাল বারান্দা আর কাজ ও বিশ্রামের নমনীয় ঘর নিয়ে সহজ শহুরে জীবনের জন্য ডিজাইন করা।',
+      'মাত্র ২৪টি অ্যাপার্টমেন্টের একটি সংগ্রহ। শান্ত প্রবেশ-আঙিনা, বিশাল বারান্দা এবং কাজ ও বিশ্রামের জন্য নমনীয় ঘরসহ সহজ শহুরে জীবনের উপযোগী।',
     amenities: [...commonAmenities, 'Fitness studio', 'Co-working room'],
     amenitiesBn: [...commonAmenitiesBn, 'ফিটনেস স্টুডিও', 'কো-ওয়ার্কিং ঘর'],
     badges: ['Launching soon'],
@@ -232,11 +232,11 @@ export const properties: Property[] = [
     image: images.garden,
     gallery: [images.garden, images.villa, images.terrace, images.interior],
     summary: 'A warm, move-in-ready villa with a garden room and a generous verandah.',
-    summaryBn: 'বাগান-ঘর ও বিশাল বারান্দাসহ এখনই উঠে পড়ার মতো উষ্ণ একটি ভিলা।',
+    summaryBn: 'বাগান ও বিশাল বারান্দাসহ এখনই থাকা শুরু করার মতো একটি ভিলা।',
     description:
       'A calm family villa with a leafy front garden, a sheltered verandah and a layout that makes room for both gathering and retreat. The house has been carefully maintained and is ready for its next chapter.',
     descriptionBn:
-      'সবুজ সামনের বাগান, ছানোযুক্ত বারান্দা আর মিলন ও একাকীত্ব — দুটোরই জায়গা রেখে গোছানো লে-আউটের শান্ত পারিবারিক ভিলা। সযত্নে রাখা বাড়িটি নতুন অধ্যায়ের জন্য তৈরি।',
+      'সবুজ সামনের বাগান ও ছাদযুক্ত বারান্দাসহ একটি শান্ত পারিবারিক ভিলা। আড্ডা ও বিশ্রাম—দুটোর জন্যই পর্যাপ্ত জায়গা রয়েছে। বাড়িটি যত্নে রক্ষণাবেক্ষণ করা এবং থাকার জন্য প্রস্তুত।',
     amenities: ['Private garden', 'Maid’s room', 'Covered parking', 'Verandah', 'Storage room'],
     amenitiesBn: ['নিজস্ব বাগান', 'কাজের লোকের ঘর', 'ছানোযুক্ত পার্কিং', 'বারান্দা', 'সংরক্ষণ ঘর'],
     badges: ['Price drop'],
@@ -268,7 +268,7 @@ export const properties: Property[] = [
     description:
       'A practical land parcel for a future family home, with a regular footprint and a growing neighbourhood around it. Our team can coordinate title verification and site visits.',
     descriptionBn:
-      'ভবিষ্যতের পারিবারিক বাড়ির জন্য ব্যবহারিক একখণ্ড জমি — নিয়মিত মাপ আর চারপাশে বাড়তে থাকা পাড়া। আমাদের দল দলিল-যাচাই ও সাইট ভিজিটের ব্যবস্থা করে দিতে পারে।',
+      'ভবিষ্যতে পারিবারিক বাড়ি তৈরির জন্য উপযোগী একটি জমি। মাপ নিয়মিত এবং চারপাশের এলাকা দ্রুত উন্নত হচ্ছে। আমাদের টিম দলিল যাচাই ও জমি দেখার ব্যবস্থা করে দিতে পারে।',
     amenities: ['Regular plot', 'Paved access', 'Utility connections nearby'],
     amenitiesBn: ['নিয়মিত মাপের প্লট', 'পাকা প্রবেশপথ', 'কাছেই সংযোগ সুবিধা'],
     badges: ['Verified land'],
@@ -298,11 +298,11 @@ export const properties: Property[] = [
     image: images.facade,
     gallery: [images.facade, images.terrace, images.interior, images.kitchen],
     summary: 'A top-floor home with long views, a private lift lobby and two outdoor rooms.',
-    summaryBn: 'দূরগামী ভিউ, নিজস্ব লিফট লবি আর দুটি বহিরঙ্গন ঘরের সর্বোচ্চ তলার বাড়ি।',
+    summaryBn: 'নিজস্ব লিফট লবি ও দুটি খোলা জায়গাসহ ভবনের সর্বোচ্চ তলায় অবস্থিত একটি পেন্টহাউস।',
     description:
       'Penthouse 8B pairs a calm material palette with an unusually generous terrace. A private lift landing, four bedrooms and a separate family room create a home that feels both composed and flexible.',
     descriptionBn:
-      'পেন্টহাউস ৮বিতে শান্ত উপকরণের পটভূমির সঙ্গে জুড়েছে অসাধারণ বিশাল একটি টেরেস। নিজস্ব লিফট ল্যান্ডিং, চার বেডরুম আর আলাদা ফ্যামিলি রুম — সুবিন্যস্ত আবার নমনীয়, দুটোই এই বাড়ি।',
+      'পেন্টহাউস ৮বিতে রয়েছে বিশাল একটি টেরেস। নিজস্ব লিফট ল্যান্ডিং, চারটি বেডরুম ও আলাদা ফ্যামিলি রুমসহ সুবিন্যস্ত এই বাড়িটি প্রয়োজন অনুযায়ী সাজিয়ে নেওয়া যায়।',
     amenities: [...commonAmenities, 'Private lift lobby', 'Roof terrace', 'Residents lounge', 'EV charging'],
     amenitiesBn: [...commonAmenitiesBn, 'নিজস্ব লিফট লবি', 'ছাদের টেরেস', 'বাসিন্দাদের লাউঞ্জ', 'ইভি চার্জিং'],
     badges: ['Featured', '3D tour'],
@@ -339,7 +339,7 @@ export const properties: Property[] = [
     description:
       'A private house with a generous footprint, mature planting and a quiet relationship to the neighbourhood. Designed for family life with light-filled rooms and a flexible studio level.',
     descriptionBn:
-      'বিস্তৃত পরিসর, পুরোনো গাছপালা আর পাড়ার সঙ্গে শান্ত সম্পর্কের একটি নিজস্ব বাড়ি। আলোভরা ঘর আর নমনীয় স্টুডিও তলা নিয়ে গড়া পারিবারিক জীবনের জন্যই।',
+      'বড় পরিসর ও পুরোনো গাছপালাসহ একটি নিজস্ব বাড়ি। আলোভরা ঘর আর আলাদা স্টুডিও তলা নিয়ে পারিবারিক জীবনের জন্য উপযোগী।',
     amenities: ['Mature garden', 'Studio room', 'Garage', 'Staff quarters', 'Solar panels'],
     amenitiesBn: ['পুরোনো বাগান', 'স্টুডিও ঘর', 'গ্যারেজ', 'কর্মচারীদের থাকার ঘর', 'সোলার প্যানেল'],
     badges: ['Quiet address'],
@@ -366,7 +366,7 @@ export const properties: Property[] = [
     image: images.land,
     gallery: [images.land, images.garden],
     summary: 'A booked canal-edge parcel with a strong future-facing position.',
-    summaryBn: 'খালের ধারে, ভবিষ্যতের দিকে তাকানো অবস্থানের বুকড একখণ্ড জমি।',
+    summaryBn: 'খালের ধারে অবস্থিত বুকিং হওয়া ৪ কাঠা জমি।',
     description:
       'A regular four-katha parcel placed along a landscaped canal edge in Jolshiri Abashon. Our records team can share the current booking timeline and documentation status.',
     descriptionBn:
@@ -404,7 +404,7 @@ export const properties: Property[] = [
     description:
       'A well-proportioned home in a secure, established neighbourhood. The open kitchen, utility balcony and flexible third room make the plan work hard without feeling tight.',
     descriptionBn:
-      'নিরাপদ, প্রতিষ্ঠিত পাড়ায় ভারসাম্যপূর্ণ একটি বাড়ি। ওপেন রান্নাঘর, ইউটিলিটি বারান্দা আর নমনীয় তৃতীয় ঘর — সান্দেও টানটান লাগে না।',
+      'নিরাপদ ও প্রতিষ্ঠিত এলাকায় একটি সুবিন্যস্ত বাড়ি। ওপেন রান্নাঘর, ইউটিলিটি বারান্দা ও নমনীয় তৃতীয় ঘর থাকায় জায়গার সদ্ব্যবহার হয়েছে।',
     amenities: [...commonAmenities, 'Open kitchen', 'Utility balcony'],
     amenitiesBn: [...commonAmenitiesBn, 'ওপেন রান্নাঘর', 'ইউটিলিটি বারান্দা'],
     badges: ['Best value'],
@@ -434,11 +434,11 @@ export const properties: Property[] = [
     image: images.terrace,
     gallery: [images.terrace, images.facade, images.interior],
     summary: 'A high-floor apartment with an open horizon and a sheltered balcony.',
-    summaryBn: 'উন্মুক্ত দিগন্ত আর ছানোযুক্ত বারান্দার উঁচু তলার অ্যাপার্টমেন্ট।',
+    summaryBn: 'খোলামেলা দৃশ্য ও ছাদযুক্ত বারান্দাসহ উঁচু তলার একটি অ্যাপার্টমেন্ট।',
     description:
       'Sky Court is made for clear mornings: a high-floor, three-bedroom layout with cross ventilation, a wide balcony and a quiet shared roof garden.',
     descriptionBn:
-      'পরিষ্কার সকালের জন্যই স্কাই কোর্ট: উঁচু তলায় তিন বেডরুমের লে-আউট, ক্রস-ভেন্টিলেশন, বিশাল বারান্দা আর শান্ত যৌথ ছাদবাগান।',
+      'স্কাই কোর্ট উঁচু তলার তিন বেডরুমের একটি অ্যাপার্টমেন্ট—ক্রস-ভেন্টিলেশন, বিশাল বারান্দা ও সবার জন্য ছাদবাগান রয়েছে।',
     amenities: [...commonAmenities, 'Roof garden', 'Lift lobby', 'Visitor parking'],
     amenitiesBn: [...commonAmenitiesBn, 'ছাদবাগান', 'লিফট লবি', 'অতিথি পার্কিং'],
     badges: ['Ready to move'],
@@ -463,14 +463,14 @@ export const propertyTypes: Array<{
     label: 'Land',
     count: 12,
     description: 'Clear titles and considered plots for what comes next.',
-    descriptionBn: 'পরিষ্কার দলিল আর গোছানো প্লট — যা যা আসছে তার জন্য।',
+    descriptionBn: 'পরিষ্কার দলিলসহ একটি সুবিন্যস্ত প্লট।',
     image: images.land,
   },
   {
     label: 'House',
     count: 9,
     description: 'Private, characterful homes with room to grow.',
-    descriptionBn: 'নিজস্ব, বৈশিষ্ট্যপূর্ণ বাড়ি — বাড়ার জায়গাসহ।',
+    descriptionBn: 'বৈশিষ্ট্যপূর্ণ নিজস্ব বাড়ি, সম্প্রসারণের সুযোগসহ।',
     image: images.villa,
   },
   {

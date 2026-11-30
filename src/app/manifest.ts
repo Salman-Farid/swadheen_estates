@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Swadheen Estates',
-    short_name: 'Swadheen',
-    description: 'Homes with a sense of place.',
+    name: 'Elite Royal Homes',
+    short_name: 'Elite Royal Homes',
+    description: 'Verified homes, land and apartments in Dhaka.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

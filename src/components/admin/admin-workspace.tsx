@@ -1136,7 +1136,7 @@ export function AdminSettingsPage() {
             <label className="block">
               <span className="text-xs font-bold">{t('admin.companyName')}</span>
               <input
-                defaultValue="স্বাধীন এস্টেটস "
+                defaultValue="Elite Royal Homes"
                 className="mt-2 h-11 w-full rounded-xl border border-line bg-stone px-3 text-sm outline-none focus:border-terracotta"
               />
             </label>
