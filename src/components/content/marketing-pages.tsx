@@ -94,16 +94,13 @@ export function AboutPage() {
       <Header />
       <main>
         <section className="section-space container-shell">
-          <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="eyebrow">{t('about.eyebrow')}</p>
-              <h1 className="display-type mt-4">
-                {t('about.title1')}
-                <br />
-                <em className="font-normal text-terracotta">{t('about.title2')}</em>
-              </h1>
-            </div>
-            <p className="max-w-lg text-base leading-8 text-ink/65">{t('about.intro')}</p>
+          <div>
+            <p className="eyebrow">{t('about.eyebrow')}</p>
+            <h1 className="display-type one-line-title mt-4">
+              {t('about.title1')}{' '}
+              <em className="font-normal text-terracotta">{t('about.title2')}</em>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-ink/65">{t('about.intro')}</p>
           </div>
           <div className="relative mt-16 aspect-[16/8] overflow-hidden rounded-panel">
             <Image

@@ -126,6 +126,15 @@ html[data-locale='bn'] .display-type {
 html[data-locale='bn'] h1.display-type:not(.hero-display) {
   line-height: 1.14 !important;
 }
+/* About hero headline: the whole title stays on one full line, sized to
+   fit the container at every viewport instead of wrapping. */
+h1.display-type.one-line-title {
+  white-space: nowrap;
+  font-size: clamp(1.15rem, 4.6vw, 3.9rem) !important;
+}
+html[data-locale='bn'] h1.display-type.one-line-title {
+  line-height: 1.3 !important;
+}
 html[data-locale='bn'] h2.display-type {
   line-height: 1.22 !important;
 }
