@@ -227,34 +227,35 @@ export function JournalScreen() {
           <span className="h-2 w-2 rounded-full bg-terracotta" />
           {t('journal.mastheadEyebrow')}
         </p>
-        <h1 className="mt-6 font-display text-5xl font-bold leading-[1.08] sm:text-6xl lg:text-7xl">
-          {t('journal.mastheadTitle1')}
-          <span className="block text-terracotta">{t('journal.mastheadTitle2')}</span>
+        <h1 className="mt-6 whitespace-nowrap font-display text-[clamp(1.35rem,5.4vw,4.6rem)] font-bold leading-[1.15]">
+          {t('journal.mastheadTitle1')}{' '}
+          <span className="text-terracotta">{t('journal.mastheadTitle2')}</span>
         </h1>
         <p className="mt-6 max-w-2xl leading-7 text-ink/60">{t('journal.mastheadIntro')}</p>
-        <div className="mt-10 flex flex-wrap items-center gap-2.5">
-          <span className="mr-1 text-sm font-semibold text-ink/70">{t('journal.filterLabel')}</span>
-          {CHIPS.map((chip) => (
-            <button
-              key={chip.id}
-              type="button"
-              onClick={() => setFilter(chip.id)}
-              className={cn(
-                'rounded-full border px-4 py-2 text-[13px] font-medium transition',
-                filter === chip.id
-                  ? 'border-ink bg-ink text-white'
-                  : 'border-line bg-paper text-ink/70 hover:border-terracotta hover:text-terracotta',
-              )}
-            >
-              {t(chip.key)}
-            </button>
-          ))}
-        </div>
       </section>
 
       {featured && <div className="mt-12">{bigCard(featured)}</div>}
 
-      <div className="mt-16 flex items-end justify-between gap-6 border-b border-line pb-4">
+      <div className="mt-14 flex flex-wrap items-center gap-2.5">
+        <span className="mr-1 text-sm font-semibold text-ink/70">{t('journal.filterLabel')}</span>
+        {CHIPS.map((chip) => (
+          <button
+            key={chip.id}
+            type="button"
+            onClick={() => setFilter(chip.id)}
+            className={cn(
+              'rounded-full border px-4 py-2 text-[13px] font-medium transition',
+              filter === chip.id
+                ? 'border-ink bg-ink text-white'
+                : 'border-line bg-paper text-ink/70 hover:border-terracotta hover:text-terracotta',
+            )}
+          >
+            {t(chip.key)}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-8 flex items-end justify-between gap-6 border-b border-line pb-4">
         <h2 className="font-display text-2xl font-bold sm:text-3xl">{t('journal.curatedTitle')}</h2>
         <span className="hidden text-[11px] font-semibold tracking-[.2em] text-ink/40 sm:block">
           {t('journal.curatedSide')}
