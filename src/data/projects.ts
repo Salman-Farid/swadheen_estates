@@ -10,7 +10,7 @@ export const staticProjects: Project[] = [
     location: 'Bashundhara R/A, Dhaka',
     description: 'A low-density address shaped around shade, light and everyday rituals.',
     coverImage:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=88',
+      'https://images.unsplash.com/photo-1596178067639-5c6e68aea6dc?auto=format&fit=crop&w=1800&q=88',
     totalUnits: 48,
     deliveredAt: null,
   },

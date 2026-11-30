@@ -41,8 +41,8 @@ export const properties: Property[] = [
     baths: 3,
     floor: 'Level 03',
     facing: 'South-east',
-    image: images.grove,
-    gallery: [images.grove, images.interior, images.kitchen, images.terrace],
+    image: 'https://images.unsplash.com/photo-1648881806148-e5c51179c826?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1648881806148-e5c51179c826?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1663811396760-b6c84fa45ee9?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048198-f57bd8fb7a3b?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A quiet, light-filled residence shaped around a planted courtyard.',
     summaryBn: 'সবুজে ঘেরা আঙিনা ও পর্যাপ্ত প্রাকৃতিক আলোসহ একটি সুন্দর আবাসন।',
     description:
@@ -78,8 +78,8 @@ export const properties: Property[] = [
     baths: 5,
     floor: '3 levels',
     facing: 'East',
-    image: images.villa,
-    gallery: [images.villa, images.garden, images.interior, images.terrace],
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1636206508343-a6c955887476?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048428-3d8ed23a3ce0?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A private family home where the garden is the centre of every room.',
     summaryBn: 'পরিবারের জন্য তৈরি একটি বাড়ি, যার চারপাশে রয়েছে নিজস্ব বাগান।',
     description:
@@ -110,6 +110,8 @@ export const properties: Property[] = [
     hasVideo: true,
     completion: 'Ready to move',
     focalPoint: { x: 55, y: 48 },
+      project: 'Angina Enclave, Gulshan',
+    projectSlug: 'angina-gulshan',
   }),
   makeProperty({
     id: 'se-003',
@@ -124,8 +126,8 @@ export const properties: Property[] = [
     area: 5,
     areaUnit: 'katha',
     facing: 'North-east',
-    image: images.land,
-    gallery: [images.land, images.garden, images.facade],
+    image: 'https://images.unsplash.com/photo-1775233561731-bfb2dfef0e50?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1775233561731-bfb2dfef0e50?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1775234581224-cf44bed03e09?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A rare, park-facing parcel with a clear title and a generous frontage.',
     summaryBn: 'পার্কের সামনে অবস্থিত একটি জমি, যার দলিলপত্র যাচাই করা হয়েছে এবং সামনের অংশ প্রশস্ত।',
     description:
@@ -141,6 +143,8 @@ export const properties: Property[] = [
     has360: false,
     hasVideo: true,
     focalPoint: { x: 50, y: 56 },
+      project: 'Purbachal Greens',
+    projectSlug: 'purbachal-greens',
   }),
   makeProperty({
     id: 'se-004',
@@ -158,8 +162,8 @@ export const properties: Property[] = [
     baths: 3,
     floor: 'Level 06',
     facing: 'South',
-    image: images.terrace,
-    gallery: [images.terrace, images.interior, images.kitchen],
+    image: 'https://images.unsplash.com/photo-1516501312919-d0cb0b7b60b8?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1516501312919-d0cb0b7b60b8?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1667584523543-d1d9cc828a15?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1648475238015-afae3557968a?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A generous family apartment with uninterrupted southern light.',
     summaryBn: 'দক্ষিণমুখী আলোয় ভরা বিশাল পারিবারিক অ্যাপার্টমেন্ট।',
     description:
@@ -175,6 +179,8 @@ export const properties: Property[] = [
     has360: true,
     hasVideo: false,
     focalPoint: { x: 47, y: 45 },
+      project: 'Uttara Sector 13 Towers',
+    projectSlug: 'uttara-13-towers',
   }),
   makeProperty({
     id: 'se-005',
@@ -192,8 +198,8 @@ export const properties: Property[] = [
     baths: 3,
     floor: 'Level 04',
     facing: 'West',
-    image: images.interior,
-    gallery: [images.interior, images.kitchen, images.grove],
+    image: 'https://images.unsplash.com/photo-1708113388262-17fdf0e21205?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1708113388262-17fdf0e21205?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083047705-7cdcb9ce2810?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1647082550285-119acfd169f2?auto=format&fit=crop&w=1800&q=88'],
     summary: 'An upcoming address with a shaded park-side arrival and tailored interiors.',
     summaryBn: 'শান্ত প্রবেশ-আঙিনা আর বিশাল বারান্দাসহ ২৪টি অ্যাপার্টমেন্টের একটি সংগ্রহ।',
     description:
@@ -229,8 +235,8 @@ export const properties: Property[] = [
     baths: 4,
     floor: '2 levels',
     facing: 'North',
-    image: images.garden,
-    gallery: [images.garden, images.villa, images.terrace, images.interior],
+    image: 'https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1704040686510-b747ff423ebb?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048379-e9e292d5dc6d?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A warm, move-in-ready villa with a garden room and a generous verandah.',
     summaryBn: 'বাগান ও বিশাল বারান্দাসহ এখনই থাকা শুরু করার মতো একটি ভিলা।',
     description:
@@ -247,6 +253,8 @@ export const properties: Property[] = [
     hasVideo: true,
     completion: 'Ready to move',
     focalPoint: { x: 50, y: 48 },
+      project: 'Bashundhara Riverview',
+    projectSlug: 'bashundhara-riverview',
   }),
   makeProperty({
     id: 'se-007',
@@ -261,8 +269,8 @@ export const properties: Property[] = [
     area: 3,
     areaUnit: 'katha',
     facing: 'East',
-    image: images.land,
-    gallery: [images.land, images.facade],
+    image: 'https://images.unsplash.com/photo-1781816928317-d1de725e16be?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1781816928317-d1de725e16be?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1784714968539-acd71e969095?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A compact, well-shaped plot close to the new metro extension.',
     summaryBn: 'নতুন মেট্রো সম্প্রসারণের কাছে গোছানো, সুদৃশ্য একটি প্লট।',
     description:
@@ -295,8 +303,8 @@ export const properties: Property[] = [
     baths: 4,
     floor: 'Level 08',
     facing: 'South-west',
-    image: images.facade,
-    gallery: [images.facade, images.terrace, images.interior, images.kitchen],
+    image: 'https://images.unsplash.com/photo-1543489822-c49534f3271f?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1543489822-c49534f3271f?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1720247520862-7e4b14176fa8?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048455-01f6827c24d6?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A top-floor home with long views, a private lift lobby and two outdoor rooms.',
     summaryBn: 'নিজস্ব লিফট লবি ও দুটি খোলা জায়গাসহ ভবনের সর্বোচ্চ তলায় অবস্থিত একটি পেন্টহাউস।',
     description:
@@ -332,8 +340,8 @@ export const properties: Property[] = [
     baths: 4,
     floor: '3 levels',
     facing: 'West',
-    image: images.villa,
-    gallery: [images.villa, images.garden, images.kitchen],
+    image: 'https://images.unsplash.com/photo-1698994705178-d244d73ea573?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1698994705178-d244d73ea573?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048239-c05841380582?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A rare, low-key family home tucked behind old trees near the lake.',
     summaryBn: 'লেকের পাশে, পুরোনো গাছের আড়ালে নিভৃত পারিবারিক একটি বাড়ি।',
     description:
@@ -349,6 +357,8 @@ export const properties: Property[] = [
     has360: false,
     hasVideo: true,
     focalPoint: { x: 55, y: 47 },
+      project: 'Dhanmondi Lake Homes',
+    projectSlug: 'dhanmondi-lake-homes',
   }),
   makeProperty({
     id: 'se-010',
@@ -363,8 +373,8 @@ export const properties: Property[] = [
     area: 4,
     areaUnit: 'katha',
     facing: 'South',
-    image: images.land,
-    gallery: [images.land, images.garden],
+    image: 'https://images.unsplash.com/photo-1775196219181-393f0ad6ab35?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1775196219181-393f0ad6ab35?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1781816928168-5a5ab770eb3a?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A booked canal-edge parcel with a strong future-facing position.',
     summaryBn: 'খালের ধারে অবস্থিত বুকিং হওয়া ৪ কাঠা জমি।',
     description:
@@ -397,8 +407,8 @@ export const properties: Property[] = [
     baths: 3,
     floor: 'Level 05',
     facing: 'North-east',
-    image: images.kitchen,
-    gallery: [images.kitchen, images.interior, images.grove],
+    image: 'https://images.unsplash.com/photo-1704040686413-2c607dbd2f06?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1704040686413-2c607dbd2f06?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083047855-203d8363d893?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A considered three-bedroom apartment with a bright open kitchen.',
     summaryBn: 'উজ্জ্বল ওপেন রান্নাঘরসহ গোছানো তিন বেডরুমের অ্যাপার্টমেন্ট।',
     description:
@@ -414,6 +424,8 @@ export const properties: Property[] = [
     has360: true,
     hasVideo: false,
     focalPoint: { x: 50, y: 48 },
+      project: 'Mirpur Lake Residences',
+    projectSlug: 'mirpur-lake-residences',
   }),
   makeProperty({
     id: 'se-012',
@@ -431,8 +443,8 @@ export const properties: Property[] = [
     baths: 3,
     floor: 'Level 07',
     facing: 'South-east',
-    image: images.terrace,
-    gallery: [images.terrace, images.facade, images.interior],
+    image: 'https://images.unsplash.com/photo-1638973140785-3b918e290682?auto=format&fit=crop&w=1800&q=88',
+    gallery: ['https://images.unsplash.com/photo-1638973140785-3b918e290682?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048269-8bfb755e7b87?auto=format&fit=crop&w=1800&q=88', 'https://images.unsplash.com/photo-1649083048381-520a5b3d91ff?auto=format&fit=crop&w=1800&q=88'],
     summary: 'A high-floor apartment with an open horizon and a sheltered balcony.',
     summaryBn: 'খোলামেলা দৃশ্য ও ছাদযুক্ত বারান্দাসহ উঁচু তলার একটি অ্যাপার্টমেন্ট।',
     description:
@@ -449,6 +461,8 @@ export const properties: Property[] = [
     hasVideo: false,
     completion: 'Ready to move',
     focalPoint: { x: 48, y: 43 },
+      project: 'Uttara Sector 13 Towers',
+    projectSlug: 'uttara-13-towers',
   }),
 ]
 
@@ -464,21 +478,21 @@ export const propertyTypes: Array<{
     count: 12,
     description: 'Clear titles and considered plots for what comes next.',
     descriptionBn: 'পরিষ্কার দলিলসহ একটি সুবিন্যস্ত প্লট।',
-    image: images.land,
+    image: 'https://images.unsplash.com/photo-1422651355218-53453822ebb8?auto=format&fit=crop&w=1800&q=88',
   },
   {
     label: 'House',
     count: 9,
     description: 'Private, characterful homes with room to grow.',
     descriptionBn: 'বৈশিষ্ট্যপূর্ণ নিজস্ব বাড়ি, সম্প্রসারণের সুযোগসহ।',
-    image: images.villa,
+    image: 'https://images.unsplash.com/photo-1671621556339-d833f511ab5d?auto=format&fit=crop&w=1800&q=88',
   },
   {
     label: 'Flat',
     count: 27,
     description: 'Light-filled apartments in connected neighbourhoods.',
     descriptionBn: 'সংযোগসুবিধাসম্পন্ন পাড়ায় আলোভরা ফ্ল্যাট।',
-    image: images.grove,
+    image: 'https://images.unsplash.com/photo-1629933520534-7ba5b4740b3b?auto=format&fit=crop&w=1800&q=88',
   },
 ]
 

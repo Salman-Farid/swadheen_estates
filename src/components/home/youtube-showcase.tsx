@@ -2,8 +2,8 @@
 
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Play, VolumeX } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight, Play } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ProjectVideo } from '@/types/video'
 import { youtubeEmbedUrl } from '@/data/videos'
 import { ButtonLink } from '@/components/ui/button'
@@ -15,6 +15,8 @@ import { cn } from '@/lib/utils'
 function YouTubeFrame({ video, className }: { video: ProjectVideo; className?: string }) {
   const [playing, setPlaying] = useState(false)
   const [ready, setReady] = useState(false)
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  const isShort = video.kind === 'SHORT'
 
   useEffect(() => {
     const start = window.setTimeout(() => setPlaying(true), 150)
@@ -24,6 +26,31 @@ function YouTubeFrame({ video, className }: { video: ProjectVideo; className?: s
       window.clearTimeout(markReady)
     }
   }, [video.id])
+
+  // Shorts play clean: no controls, no seeking, no captions — and with sound.
+  // Browsers only allow autoplay muted, so the player starts muted and is
+  // unmuted programmatically: immediately where the browser permits it, and
+  // on the visitor's first touch/click/keypress everywhere else.
+  useEffect(() => {
+    if (!isShort || !playing) return
+    const send = (func: string, args: unknown[] = []) => {
+      frameRef.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: 'command', func, args }),
+        '*',
+      )
+    }
+    const unmute = () => {
+      send('unMute')
+      send('setVolume', [100])
+    }
+    const attempts = [window.setTimeout(unmute, 900), window.setTimeout(unmute, 2200)]
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart']
+    events.forEach((name) => window.addEventListener(name, unmute))
+    return () => {
+      attempts.forEach((timer) => window.clearTimeout(timer))
+      events.forEach((name) => window.removeEventListener(name, unmute))
+    }
+  }, [isShort, playing, video.id])
 
   return (
     <div className={cn('relative overflow-hidden rounded-panel bg-ink', className)}>
@@ -59,8 +86,13 @@ function YouTubeFrame({ video, className }: { video: ProjectVideo; className?: s
       {playing && (
         <iframe
           key={video.id}
+          ref={frameRef}
           title={video.title}
-          src={`${youtubeEmbedUrl(video)}&autoplay=1&mute=1`}
+          src={
+            isShort
+              ? `${youtubeEmbedUrl(video)}&autoplay=1&mute=1&controls=0&disablekb=1&cc_load_policy=0&enablejsapi=1`
+              : `${youtubeEmbedUrl(video)}&autoplay=1&mute=1`
+          }
           className="absolute inset-0 h-full w-full border-0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
@@ -144,17 +176,14 @@ export function YouTubeShowcase({ videos }: { videos: ProjectVideo[] }) {
                       )}
                     </motion.div>
                   </AnimatePresence>
-                  <span className="pointer-events-none absolute left-4 top-4 z-30 inline-flex items-center gap-1.5 rounded-full bg-ink/60 px-2.5 py-1.5 text-[10px] font-bold text-white backdrop-blur">
-                    <VolumeX className="h-3 w-3 text-gold" /> Auto-playing · sound off
+                  <span className="pointer-events-none absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-ink/75 via-ink/25 to-transparent p-4 pb-12 text-[11px] leading-5 text-white/90">
+                    Vertical stories made for the details you pass quickly in real life — a shadow line, a
+                    courtyard, a view opening at the end of a hall.
                   </span>
                 </div>
               </Reveal>
               <div className="flex flex-col justify-center">
-                <p className="max-w-md text-sm leading-7 text-ink/60">
-                  Vertical stories made for the details you pass quickly in real life — a shadow line, a
-                  courtyard, a view opening at the end of a hall.
-                </p>
-                <div className="mt-8 grid max-h-[570px] gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-1">
+                <div className="grid max-h-[570px] gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-1">
                   {shorts.map((video, index) => (
                     <button
                       type="button"
@@ -196,17 +225,21 @@ export function YouTubeShowcase({ videos }: { videos: ProjectVideo[] }) {
           <div className="container-shell">
             <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
               <Reveal>
-                <YouTubeFrame video={featuredFilm} className="aspect-video" />
+                <div className="relative overflow-hidden rounded-panel">
+                  <YouTubeFrame video={featuredFilm} className="aspect-video rounded-none" />
+                  <div className="pointer-events-none absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-ink/70 via-ink/20 to-transparent p-5 pb-14 sm:p-7 sm:pb-16">
+                    <p className="text-[10px] font-bold uppercase tracking-[.17em] text-gold">
+                      Wide films · YouTube
+                    </p>
+                    <h2 className="mt-2 whitespace-nowrap font-display text-2xl text-white sm:text-4xl">
+                      Stay for <em className="font-normal text-gold">the long view.</em>
+                    </h2>
+                  </div>
+                </div>
               </Reveal>
               <Reveal delay={0.12}>
                 <div>
-                  <p className="eyebrow">Wide films · YouTube</p>
-                  <h2 className="display-type mt-4 text-5xl leading-[.88] sm:text-7xl">
-                    Stay for
-                    <br />
-                    <em className="font-normal text-terracotta">the long view.</em>
-                  </h2>
-                  <p className="mt-6 max-w-md text-sm leading-7 text-ink/60">{featuredFilm.description}</p>
+                  <p className="max-w-md text-sm leading-7 text-ink/60">{featuredFilm.description}</p>
                   <div className="mt-8 grid gap-2">
                     {films.map((film, index) => (
                       <button

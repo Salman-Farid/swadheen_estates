@@ -122,21 +122,22 @@ export async function resolvePublicProject(slug: string): Promise<Project | null
   }
 }
 
-// The listings shown inside a project page, matched by project relation or by
-// the projectSlug kept in webFields (projects created before the relation was
-// set). Null → caller uses the static catalogue.
+// The listings shown inside a project page, matched by the project relation.
+// (An earlier version also matched webFields.projectSlug through a Prisma
+// JSON-path filter; on MySQL that filter throws, the catch below swallowed
+// it, and every project page silently fell back to the static catalogue —
+// which is why linked listings never appeared. The relation is the single
+// source of truth now.) Null → caller uses the static catalogue.
 export async function getProjectProperties(slug: string): Promise<Property[] | null> {
   if (!env.DATABASE_URL) return null
   try {
     const { db } = await import('@/lib/db')
     const project = await db.project.findUnique({ where: { slug }, select: { id: true } })
+    if (!project) return null
     const rows = await db.property.findMany({
       where: {
         status: 'PUBLISHED',
-        OR: [
-          { projectId: project?.id ?? '__no_project__' },
-          { webFields: { path: ['projectSlug'], equals: slug } },
-        ],
+        projectId: project.id,
       },
       orderBy: propertyOrder,
       include: { project: { select: { name: true, slug: true } } },
