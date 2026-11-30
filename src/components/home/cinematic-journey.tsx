@@ -171,7 +171,6 @@ export function CinematicJourney() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] })
   const progress = useSpring(scrollYProgress, { stiffness: 75, damping: 24, mass: 0.4 })
   const trackX = useTransform(progress, [0, 1], reducedMotion ? ['0%', '0%'] : ['0%', '-75%'])
-  const progressWidth = useTransform(progress, [0, 1], ['0%', '100%'])
 
   // Phone view: the same cards laid out in a row, sliding to the next card on a
   // timer. Manual swipes stay native; reduced motion leaves the row static.
@@ -196,13 +195,6 @@ export function CinematicJourney() {
             <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.16em] text-ink/45">
               <MoveHorizontal className="h-4 w-4 text-terracotta" /> {t('journey.livingSequence')}
             </div>
-          </div>
-          <div className="absolute bottom-7 left-6 right-6 z-20 h-px bg-line sm:left-10 sm:right-10">
-            <motion.span
-              style={{ width: progressWidth }}
-              className="absolute inset-y-0 left-0 bg-terracotta"
-            />
-            <span className="absolute -top-1.5 left-0 h-3 w-3 rounded-full border-2 border-paper bg-terracotta" />
           </div>
           <motion.div style={{ x: trackX }} className="flex h-screen w-[400%]">
             {scenes.map((scene, index) => (
