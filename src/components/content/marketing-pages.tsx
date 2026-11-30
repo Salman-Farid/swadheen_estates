@@ -15,6 +15,7 @@ import { PropertyCard } from '@/components/property/property-card'
 import { properties } from '@/data/properties'
 import { articles, getArticle } from '@/data/articles'
 import { ProjectGallery } from '@/components/project/project-gallery'
+import { AboutGallery } from '@/components/content/about-gallery'
 import type { Property } from '@/types/property'
 import type { Project } from '@/types/project'
 
@@ -102,19 +103,7 @@ export function AboutPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-ink/65">{t('about.intro')}</p>
           </div>
-          <div className="relative mt-16 aspect-[16/8] overflow-hidden rounded-panel">
-            <Image
-              src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=2200&q=88"
-              alt={t('about.imageAlt')}
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
-            <p className="absolute bottom-7 left-7 max-w-md font-display text-3xl leading-tight text-white sm:text-5xl">
-              {t('about.overlay')}
-            </p>
-          </div>
+          <AboutGallery caption={t('about.overlay')} imageAlt={t('about.imageAlt')} />
         </section>
         <section className="section-space bg-paper">
           <div className="container-shell">
