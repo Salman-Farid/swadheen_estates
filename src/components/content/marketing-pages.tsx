@@ -117,32 +117,28 @@ export function AboutPage() {
           </div>
         </section>
         <section className="section-space bg-stone">
-          <div className="container-shell grid gap-12 lg:grid-cols-3">
-            <div>
-              <p className="eyebrow">{t('about.bringEyebrow')}</p>
-              <h2 className="display-type mt-4 text-5xl">
-                {t('about.bringTitle1')}
-                <br />
-                {t('about.bringTitle2')}
-              </h2>
-            </div>
-            <div className="lg:col-span-2 grid gap-8 sm:grid-cols-2">
-              <div>
+          <div className="container-shell">
+            <p className="eyebrow">{t('about.bringEyebrow')}</p>
+            <h2 className="display-type one-line-title mt-4">
+              {t('about.bringTitle1')} {t('about.bringTitle2')}
+            </h2>
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
                 <Sparkles className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point1Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point1Copy')}</p>
               </div>
-              <div>
+              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
                 <ShieldCheck className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point2Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point2Copy')}</p>
               </div>
-              <div>
+              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
                 <MapPin className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point3Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point3Copy')}</p>
               </div>
-              <div>
+              <div className="rounded-panel border border-line bg-paper p-6 shadow-soft">
                 <Check className="h-5 w-5 text-terracotta" />
                 <h3 className="mt-5 text-lg font-bold">{t('about.point4Title')}</h3>
                 <p className="mt-3 text-sm leading-7 text-ink/60">{t('about.point4Copy')}</p>

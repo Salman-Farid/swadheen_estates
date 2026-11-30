@@ -135,6 +135,13 @@ h1.display-type.one-line-title {
 html[data-locale='bn'] h1.display-type.one-line-title {
   line-height: 1.3 !important;
 }
+h2.display-type.one-line-title {
+  white-space: nowrap;
+  font-size: clamp(0.9rem, 3.4vw, 2.6rem) !important;
+}
+html[data-locale='bn'] h2.display-type.one-line-title {
+  line-height: 1.3 !important;
+}
 html[data-locale='bn'] h2.display-type {
   line-height: 1.22 !important;
 }
