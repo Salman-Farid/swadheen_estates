@@ -18,13 +18,13 @@ import { cn } from '@/lib/utils'
 // edge-to-edge split cards (text 50% / image 50%, alternating), a six-step
 // process timeline, and a full-bleed commitment quote band. Existing page
 // sections are untouched; this block sits between them.
-const CRAFT: Array<{ img: string; key: number }> = [
+const CRAFT: Array<{ img: string; key: number; blend?: boolean }> = [
   { key: 1, img: 'photo-1541888946425-d81bb19240f5' },
-  { key: 2, img: 'photo-1581092918056-0c4c3acd3789' },
-  { key: 3, img: 'photo-1503387762-592deb58ef4e' },
-  { key: 4, img: 'photo-1556912167-f556f1f39fdf' },
+  { key: 2, img: 'photo-1518005020951-eccb494ad742', blend: true },
+  { key: 3, img: 'photo-1503387762-592deb58ef4e', blend: true },
+  { key: 4, img: 'photo-1486718448742-163732cd1544', blend: true },
   { key: 5, img: 'photo-1504307651254-35680f356dfd' },
-  { key: 6, img: 'photo-1616486338812-3dadae4b4ace' },
+  { key: 6, img: 'photo-1493397212122-2b85dda8106b', blend: true },
   { key: 7, img: 'photo-1564013799919-ab600027ffc6' },
   { key: 8, img: 'photo-1454165804606-c3d57bc86b40' },
 ]
@@ -58,17 +58,31 @@ export function AboutCraft() {
             >
               <Reveal
                 className={cn(
-                  'relative order-1 min-h-[300px] sm:min-h-[380px] lg:min-h-[540px]',
+                  'order-1 flex items-center justify-center bg-paper p-8 sm:p-12 lg:p-16',
                   imageLeft ? 'lg:order-1' : 'lg:order-2',
                 )}
               >
-                <Image
-                  src={`https://images.unsplash.com/${section.img}?auto=format&fit=crop&w=1600&q=85`}
-                  alt={t(`about.craft${section.key}Title` as never)}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
+                {section.blend ? (
+                  <div className="relative aspect-[4/3] w-full max-w-[500px]">
+                    <Image
+                      src={`https://images.unsplash.com/${section.img}?auto=format&fit=crop&w=1400&q=85`}
+                      alt={t(`about.craft${section.key}Title` as never)}
+                      fill
+                      sizes="(max-width: 1024px) 90vw, 500px"
+                      className="object-cover [mask-image:radial-gradient(ellipse_92%_92%_at_50%_50%,black_62%,transparent_98%)]"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative aspect-[4/3] w-full max-w-[500px] overflow-hidden rounded-[2rem]">
+                    <Image
+                      src={`https://images.unsplash.com/${section.img}?auto=format&fit=crop&w=1400&q=85`}
+                      alt={t(`about.craft${section.key}Title` as never)}
+                      fill
+                      sizes="(max-width: 1024px) 90vw, 500px"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
               </Reveal>
               <div
                 className={cn(
