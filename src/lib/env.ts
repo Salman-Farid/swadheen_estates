@@ -16,7 +16,7 @@ const envSchema = z.object({
   TURNSTILE_SECRET_KEY: z.string().optional(),
 })
 
-export const env = envSchema.parse({
+const rawEnv = {
   DATABASE_URL: process.env.DATABASE_URL,
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   AUTH_SECRET: process.env.AUTH_SECRET,
@@ -29,4 +29,18 @@ export const env = envSchema.parse({
   R2_BUCKET_NAME: process.env.R2_BUCKET_NAME,
   NEXT_PUBLIC_MAPBOX_TOKEN: process.env.NEXT_PUBLIC_MAPBOX_TOKEN,
   TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
-})
+}
+
+// The hPanel environment was seeded with '-' placeholders for the unset
+// optional values. A non-empty placeholder wrongly switches on the feature
+// gates keyed on those variables (e.g. Turnstile verification on the public
+// viewing-request form, which has no Turnstile widget), so treat '-' and
+// empty strings as absent.
+const cleanedEnv = Object.fromEntries(
+  Object.entries(rawEnv).map(([key, value]) => [
+    key,
+    value === '-' || value === '' ? undefined : value,
+  ]),
+)
+
+export const env = envSchema.parse(cleanedEnv)
