@@ -4,7 +4,7 @@ import type { Project } from '@/types/project'
 import { getPropertyBySlug, properties as staticProperties } from '@/data/properties'
 import { staticProjects } from '@/data/projects'
 import { env } from '@/lib/env'
-import { mapDbProperty } from './db-property.mapper'
+import { INVENTORY_TO_WEB, mapDbProperty } from './db-property.mapper'
 
 // Every public listing query funnels through here. The database is the source
 // of truth once the catalogue is synced; a missing DATABASE_URL (or a query
@@ -20,8 +20,12 @@ function mapProject(row: {
   id: string
   slug: string
   name: string
+  nameBn?: string | null
   location: string
+  locationBn?: string | null
   description: string
+  descriptionBn?: string | null
+  inventory?: 'AVAILABLE' | 'BOOKED' | 'SOLD' | 'UPCOMING'
   coverImage: string
   totalUnits: number
   deliveredAt: Date | null
@@ -32,8 +36,12 @@ function mapProject(row: {
     id: row.id,
     slug: row.slug,
     name: row.name,
+    nameBn: row.nameBn ?? '',
     location: row.location,
+    locationBn: row.locationBn ?? '',
     description: row.description,
+    descriptionBn: row.descriptionBn ?? '',
+    status: INVENTORY_TO_WEB[row.inventory ?? 'AVAILABLE'],
     coverImage: row.coverImage,
     totalUnits: row.totalUnits,
     deliveredAt: row.deliveredAt ? row.deliveredAt.toISOString() : null,

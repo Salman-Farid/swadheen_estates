@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { auth } from '@/auth'
 import { can } from '@/lib/auth/rbac'
@@ -45,6 +46,7 @@ export async function POST(request: Request) {
   try {
     const { db } = await import('@/lib/db')
     const image = await db.heroImage.create({ data: parsed.data })
+    revalidatePath('/')
     return NextResponse.json({ ok: true, image }, { status: 201 })
   } catch (error) {
     console.error('hero_image_create_failed', error instanceof Error ? error.message : 'unknown error')

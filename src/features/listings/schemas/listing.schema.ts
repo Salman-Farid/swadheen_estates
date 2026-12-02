@@ -89,8 +89,13 @@ export const propertyFormSchema = z.object({
 export const projectFormSchema = z.object({
   slug: slugSchema,
   name: z.string().trim().min(2).max(120),
+  nameBn: z.string().trim().max(120).default(''),
   location: z.string().trim().min(2).max(160),
+  locationBn: z.string().trim().max(160).default(''),
   description: z.string().trim().max(2000).default(''),
+  descriptionBn: z.string().trim().max(2000).default(''),
+  // Availability shown on the public project card, same vocabulary as listings.
+  status: z.enum(listingStatuses).default('Available'),
   coverImage: imageUrlSchema.default(''),
   gallery: z.array(imageUrlSchema).max(12).default([]),
   videoUrl: videoUrlSchema.default(''),

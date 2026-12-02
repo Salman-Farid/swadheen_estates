@@ -474,6 +474,11 @@ export function AdminProjectsPage() {
                         <div>
                           <p className="text-xs font-bold">{project.name}</p>
                           <p className="mt-1 text-[10px] text-ink/40">/projects/{project.slug}</p>
+                          {project.status ? (
+                            <span className="mt-2 inline-block">
+                              <StatusBadge status={project.status} />
+                            </span>
+                          ) : null}
                         </div>
                       </div>
                     </td>

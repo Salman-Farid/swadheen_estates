@@ -1,6 +1,6 @@
 import type { ProjectRecord, PropertyRecord } from '@prisma/client'
 import type { AdminProjectDto, AdminPropertyDto } from '@/features/listings/types'
-import { mapDbProperty } from './db-property.mapper'
+import { INVENTORY_TO_WEB, mapDbProperty } from './db-property.mapper'
 
 // Row → admin API payload: the public web shape plus the bookkeeping the
 // panel shows (publication state and timestamps).
@@ -18,8 +18,12 @@ export function projectDto(row: ProjectRecord): AdminProjectDto {
     id: row.id,
     slug: row.slug,
     name: row.name,
+    nameBn: row.nameBn,
     location: row.location,
+    locationBn: row.locationBn,
     description: row.description,
+    descriptionBn: row.descriptionBn,
+    status: INVENTORY_TO_WEB[row.inventory],
     coverImage: row.coverImage,
     // gallery is a Json column (MySQL has no scalar lists): coerce to
     // the string array the DTO promises.

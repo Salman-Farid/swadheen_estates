@@ -3,7 +3,7 @@ import type { Property } from '@/types/property'
 import type { PropertyFormInput } from '@/features/listings/schemas/listing.schema'
 import { buildWebFields } from './web-fields'
 
-const INVENTORY_BY_STATUS: Record<Property['status'], 'AVAILABLE' | 'BOOKED' | 'SOLD' | 'UPCOMING'> = {
+export const INVENTORY_BY_STATUS: Record<Property['status'], 'AVAILABLE' | 'BOOKED' | 'SOLD' | 'UPCOMING'> = {
   Available: 'AVAILABLE',
   Booked: 'BOOKED',
   Sold: 'SOLD',

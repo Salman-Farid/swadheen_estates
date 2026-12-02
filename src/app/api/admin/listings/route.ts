@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { auth } from '@/auth'
 import { can } from '@/lib/auth/rbac'
 import { env } from '@/lib/env'
 import { isSameOrigin } from '@/lib/security/validate-origin'
 import { listingSaveSchema } from '@/features/listings/schemas/listing.schema'
 import { buildPropertyWriteData,
+  INVENTORY_BY_STATUS,
   propertyFormToWeb,
 } from '@/features/listings/services/property-persistence'
 import { projectDto, propertyDto } from '@/features/listings/services/listing-dto'
@@ -20,6 +22,19 @@ function isUniqueViolation(error: unknown): boolean {
 
 function logFailure(scope: string, error: unknown) {
   console.error(scope, error instanceof Error ? error.message : 'unknown error')
+}
+
+// The public catalogue pages are ISR-cached; without an explicit bust an
+// admin edit only appears after a visitor happens to trigger regeneration.
+// Revalidate on every write so changes are live the moment they are saved.
+function revalidateCatalogue(slug?: string) {
+  revalidatePath('/')
+  revalidatePath('/properties')
+  revalidatePath('/projects')
+  if (slug) {
+    revalidatePath(`/properties/${slug}`)
+    revalidatePath(`/projects/${slug}`)
+  }
 }
 
 async function requireStaffRead() {
@@ -109,16 +124,19 @@ export async function POST(request: Request) {
       const row = await db.property.create({
         data: { ...writeData, projectId: projectRow?.id ?? null },
       })
+      revalidateCatalogue(row.slug)
       return NextResponse.json({ ok: true, property: propertyDto(row) }, { status: 201 })
     }
-    const { videoUrl, ...projectFields } = data.project
+    const { videoUrl, status, ...projectFields } = data.project
     const row = await db.project.create({
       data: {
         ...projectFields,
+        inventory: INVENTORY_BY_STATUS[status],
         videoUrl: videoUrl || null,
         deliveredAt: data.project.deliveredAt ? new Date(data.project.deliveredAt) : null,
       },
     })
+    revalidateCatalogue(row.slug)
     return NextResponse.json({ ok: true, project: projectDto(row) }, { status: 201 })
   } catch (error) {
     if (isUniqueViolation(error))

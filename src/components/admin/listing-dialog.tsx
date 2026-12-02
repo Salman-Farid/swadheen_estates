@@ -52,9 +52,13 @@ type PropertyDraft = {
 
 type ProjectDraft = {
   name: string
+  nameBn: string
   slug: string
   location: string
+  locationBn: string
   description: string
+  descriptionBn: string
+  availability: 'Available' | 'Booked' | 'Sold' | 'Upcoming'
   coverImage: string
   gallery: string[]
   videoUrl: string
@@ -101,9 +105,13 @@ const emptyPropertyDraft: PropertyDraft = {
 
 const emptyProjectDraft: ProjectDraft = {
   name: '',
+  nameBn: '',
   slug: '',
   location: '',
+  locationBn: '',
   description: '',
+  descriptionBn: '',
+  availability: 'Available',
   coverImage: '',
   gallery: [],
   videoUrl: '',
@@ -153,9 +161,13 @@ function propertyToDraft(property: AdminPropertyDto): PropertyDraft {
 function projectToDraft(project: AdminProjectDto): ProjectDraft {
   return {
     name: project.name,
+    nameBn: project.nameBn ?? '',
     slug: project.slug,
     location: project.location,
+    locationBn: project.locationBn ?? '',
     description: project.description,
+    descriptionBn: project.descriptionBn ?? '',
+    availability: project.status ?? 'Available',
     coverImage: project.coverImage,
     gallery: [...(project.gallery ?? [])],
     videoUrl: project.videoUrl ?? '',
@@ -505,8 +517,12 @@ export function ListingDialog({
               project: {
                 slug: projectDraft.slug.trim(),
                 name: projectDraft.name.trim(),
+                nameBn: projectDraft.nameBn.trim(),
                 location: projectDraft.location.trim(),
+                locationBn: projectDraft.locationBn.trim(),
                 description: projectDraft.description.trim(),
+                descriptionBn: projectDraft.descriptionBn.trim(),
+                status: projectDraft.availability,
                 coverImage: projectDraft.coverImage.trim(),
                 gallery: projectDraft.gallery.map((item) => item.trim()).filter(Boolean),
                 videoUrl: projectDraft.videoUrl.trim(),
@@ -910,6 +926,13 @@ export function ListingDialog({
                   onChange={(event) => setProject('name', event.target.value)}
                 />
               </Field>
+              <Field label={t('admin.form.projectNameBn')}>
+                <input
+                  className={inputClass}
+                  value={projectDraft.nameBn}
+                  onChange={(event) => setProject('nameBn', event.target.value)}
+                />
+              </Field>
               <Field label={t('admin.form.slug')} hint={t('admin.form.slugHint')}>
                 <input
                   className={inputClass}
@@ -918,11 +941,32 @@ export function ListingDialog({
                   placeholder="parkside-banani"
                 />
               </Field>
+              <Field label={t('admin.form.availability')}>
+                <select
+                  className={inputClass}
+                  value={projectDraft.availability}
+                  onChange={(event) =>
+                    setProject('availability', event.target.value as ProjectDraft['availability'])
+                  }
+                >
+                  <option value="Available">{t('available')}</option>
+                  <option value="Booked">{t('booked')}</option>
+                  <option value="Sold">{t('sold')}</option>
+                  <option value="Upcoming">{t('upcoming')}</option>
+                </select>
+              </Field>
               <Field label={t('admin.form.locationEn')}>
                 <input
                   className={inputClass}
                   value={projectDraft.location}
                   onChange={(event) => setProject('location', event.target.value)}
+                />
+              </Field>
+              <Field label={t('admin.form.locationBn')}>
+                <input
+                  className={inputClass}
+                  value={projectDraft.locationBn}
+                  onChange={(event) => setProject('locationBn', event.target.value)}
                 />
               </Field>
               <Field label={t('admin.form.totalUnits')}>
@@ -975,6 +1019,14 @@ export function ListingDialog({
                   rows={4}
                   value={projectDraft.description}
                   onChange={(event) => setProject('description', event.target.value)}
+                />
+              </Field>
+              <Field label={t('admin.form.descriptionBn')} className="sm:col-span-2">
+                <textarea
+                  className={textareaClass}
+                  rows={4}
+                  value={projectDraft.descriptionBn}
+                  onChange={(event) => setProject('descriptionBn', event.target.value)}
                 />
               </Field>
             </div>

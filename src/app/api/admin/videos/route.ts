@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { auth } from '@/auth'
 import { projectVideos } from '@/data/videos'
 import { videoInputSchema, parseYouTubeUrl } from '@/features/videos/schemas/video.schema'
@@ -91,6 +92,7 @@ export async function POST(request: Request) {
         thumbnailUrl: youtube.thumbnailUrl,
       },
     })
+    revalidatePath('/')
     return NextResponse.json(
       {
         ok: true,

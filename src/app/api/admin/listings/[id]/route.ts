@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { auth } from '@/auth'
 import { can } from '@/lib/auth/rbac'
 import { env } from '@/lib/env'
@@ -6,6 +7,7 @@ import { isSameOrigin } from '@/lib/security/validate-origin'
 import { listingKindSchema, listingSaveSchema } from '@/features/listings/schemas/listing.schema'
 import {
   buildPropertyWriteData,
+  INVENTORY_BY_STATUS,
   propertyFormToWeb,
 } from '@/features/listings/services/property-persistence'
 import { parseWebFields } from '@/features/listings/services/web-fields'
@@ -17,6 +19,18 @@ function isUniqueViolation(error: unknown): boolean {
 
 function logFailure(scope: string, error: unknown) {
   console.error(scope, error instanceof Error ? error.message : 'unknown error')
+}
+
+// See listings/route.ts — bust the ISR cache on every write so admin edits
+// are visible on the public site immediately.
+function revalidateCatalogue(slug?: string) {
+  revalidatePath('/')
+  revalidatePath('/properties')
+  revalidatePath('/projects')
+  if (slug) {
+    revalidatePath(`/properties/${slug}`)
+    revalidatePath(`/projects/${slug}`)
+  }
 }
 
 async function authorize(request: Request) {
@@ -83,20 +97,23 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
         data: { ...writeData, projectId: projectRow?.id ?? null },
         include: { project: { select: { name: true, slug: true } } },
       })
+      revalidateCatalogue(row.slug)
       return NextResponse.json({ ok: true, property: propertyDto(row) })
     }
     const projectRow = await db.project.findUnique({ where: { id } })
     if (!projectRow) return NextResponse.json({ error: 'Project not found.' }, { status: 404 })
-    const { videoUrl, ...projectFields } = data.project
+    const { videoUrl, status, ...projectFields } = data.project
     const row = await db.project.update({
       where: { id },
       data: {
         ...projectFields,
+        inventory: INVENTORY_BY_STATUS[status],
         videoUrl: videoUrl || null,
         deliveredAt: data.project.deliveredAt ? new Date(data.project.deliveredAt) : null,
       },
       include: { _count: { select: { properties: true } } },
     })
+    revalidateCatalogue(row.slug)
     return NextResponse.json({ ok: true, project: projectDto(row) })
   } catch (error) {
     if (isUniqueViolation(error))
@@ -129,6 +146,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
       await db.property.updateMany({ where: { projectId: id }, data: { projectId: null } })
       await db.project.delete({ where: { id } })
     }
+    revalidateCatalogue()
     return NextResponse.json({ ok: true, id })
   } catch (error) {
     logFailure('listing_delete_failed', error)

@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, Mail, MapPin, Phone, ShieldCheck, Sparkles } from 
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { ButtonLink } from '@/components/ui/button'
+import { StatusBadge } from '@/components/ui/badge'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { Reveal } from '@/components/motion/reveal'
 import { useLocale } from '@/i18n/locale-provider'
@@ -510,7 +511,7 @@ export function ProjectsPage({
 // Public Projects index — every project the admin publishes (DB-backed, with
 // the static catalogue as the no-database fallback).
 export function ProjectsIndex({ projects }: { projects: Project[] }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   return (
     <div className="min-h-screen">
       <Header />
@@ -545,13 +546,23 @@ export function ProjectsIndex({ projects }: { projects: Project[] }) {
                         className="object-cover transition duration-500 group-hover:scale-105"
                       />
                     ) : null}
+                    {project.status ? (
+                      <span className="absolute left-3 top-3">
+                        <StatusBadge status={project.status} />
+                      </span>
+                    ) : null}
                   </div>
                   <div className="p-6">
                     <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-terracotta">
-                      <MapPin className="h-3 w-3 shrink-0" /> {project.location}
+                      <MapPin className="h-3 w-3 shrink-0" />{' '}
+                      {localizedText(project.location, project.locationBn || undefined, locale)}
                     </p>
-                    <h2 className="display-type mt-3 text-3xl">{project.name}</h2>
-                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink/55">{project.description}</p>
+                    <h2 className="display-type mt-3 text-3xl">
+                      {localizedText(project.name, project.nameBn || undefined, locale)}
+                    </h2>
+                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink/55">
+                      {localizedText(project.description, project.descriptionBn || undefined, locale)}
+                    </p>
                     <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-bold">
                       <span className="text-ink/50">
                         {project.totalUnits > 0
@@ -584,7 +595,7 @@ export function DbProjectPage({
   project: Project
   properties: Property[]
 }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const deliveredYear = project.deliveredAt ? new Date(project.deliveredAt).getFullYear() : null
   return (
     <div className="min-h-screen">
@@ -598,11 +609,21 @@ export function DbProjectPage({
           <div className="container-shell relative flex min-h-[560px] items-end pb-16">
             <div>
               <p className="eyebrow text-gold">{t('projectsIndex.eyebrow')}</p>
-              <h1 className="display-type mt-5 max-w-3xl">{project.name}</h1>
+              <h1 className="display-type mt-5 max-w-3xl">
+                {localizedText(project.name, project.nameBn || undefined, locale)}
+              </h1>
+              {project.status ? (
+                <span className="mt-5 inline-block">
+                  <StatusBadge status={project.status} />
+                </span>
+              ) : null}
               <p className="mt-5 flex items-center gap-2 text-sm text-white/70">
-                <MapPin className="h-4 w-4 shrink-0" /> {project.location}
+                <MapPin className="h-4 w-4 shrink-0" />{' '}
+                {localizedText(project.location, project.locationBn || undefined, locale)}
               </p>
-              <p className="mt-4 max-w-md text-sm leading-7 text-white/65">{project.description}</p>
+              <p className="mt-4 max-w-md text-sm leading-7 text-white/65">
+                {localizedText(project.description, project.descriptionBn || undefined, locale)}
+              </p>
             </div>
           </div>
         </section>

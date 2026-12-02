@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { auth } from '@/auth'
 import { can } from '@/lib/auth/rbac'
@@ -38,6 +39,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   try {
     const { db } = await import('@/lib/db')
     const image = await db.heroImage.update({ where: { id }, data: parsed.data })
+    revalidatePath('/')
     return NextResponse.json({ ok: true, persisted: true, image })
   } catch (error) {
     console.error('hero_image_update_failed', error instanceof Error ? error.message : 'unknown error')
@@ -53,6 +55,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   try {
     const { db } = await import('@/lib/db')
     await db.heroImage.delete({ where: { id } })
+    revalidatePath('/')
     return NextResponse.json({ ok: true, persisted: true, id })
   } catch (error) {
     console.error('hero_image_delete_failed', error instanceof Error ? error.message : 'unknown error')

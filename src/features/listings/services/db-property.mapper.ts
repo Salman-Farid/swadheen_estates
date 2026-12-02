@@ -8,7 +8,7 @@ const TYPE_TO_WEB: Record<PropertyRecord['type'], Property['type']> = {
   FLAT: 'Flat',
 }
 
-const INVENTORY_TO_WEB: Record<PropertyRecord['inventory'], Property['status']> = {
+export const INVENTORY_TO_WEB: Record<PropertyRecord['inventory'], Property['status']> = {
   AVAILABLE: 'Available',
   BOOKED: 'Booked',
   SOLD: 'Sold',

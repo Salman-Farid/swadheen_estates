@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { auth } from '@/auth'
 import { videoInputSchema, parseYouTubeUrl } from '@/features/videos/schemas/video.schema'
 import { can } from '@/lib/auth/rbac'
@@ -56,6 +57,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
           : {}),
       },
     })
+    revalidatePath('/')
     return NextResponse.json({ ok: true, persisted: true, video })
   } catch (error) {
     console.error('project_video_update_failed', error instanceof Error ? error.message : 'unknown error')
@@ -71,6 +73,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   try {
     const { db } = await import('@/lib/db')
     await db.projectVideo.delete({ where: { id } })
+    revalidatePath('/')
     return NextResponse.json({ ok: true, persisted: true, id })
   } catch (error) {
     console.error('project_video_delete_failed', error instanceof Error ? error.message : 'unknown error')
